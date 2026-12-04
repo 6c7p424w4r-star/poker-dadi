@@ -20,16 +20,18 @@
    PICTURE: full-height 3D table seen from above, trays at each end
    COLOUR/TYPE: each room has its own felt, wood and light; gold accent; Alfa Slab One + Inter
    LAYOUT: slim top bar with icons, table filling the middle, one control strip at the bottom */
-:root{color-scheme:dark;--gold:#f2c14e;--ink:#f4efe2;--mute:#d8cdb8}
+:root{color-scheme:dark;--gold:#f2c14e;--ink:#f4efe2;--mute:#d8cdb8;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 body{background:var(--bg,#1f1209)}
 button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-body[data-scene=osteria]{--bg:#1f1209}
-body[data-scene=riviera]{--bg:#141a38}
-body[data-scene=grancasino]{--bg:#16040a}
-body[data-scene=imperiale]{--bg:#0c061c}
+body[data-scene=osteria]{--bg:#1f1209;--panel:#4a2a15;--trim:#9a6236;--stitch:transparent}
+body[data-scene=riviera]{--bg:#141a38;--panel:#7a5233;--trim:#e9d3ad;--stitch:transparent}
+body[data-scene=grancasino]{--bg:#16040a;--panel:#4a0f1c;--trim:#d4a640;--stitch:#d4a64066}
+body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:#ffe08a55}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -55,19 +57,23 @@ body[data-scene=imperiale]{--bg:#0c061c}
 .moon{left:6%;top:12%;width:46px;height:46px;border-radius:50%;opacity:.8;background:radial-gradient(circle at 35% 35%,#fffbe8,#e9dcae 60%,#c9b77a);box-shadow:0 0 50px #ffeebb55}
 .aurora{inset:0;background:radial-gradient(ellipse 80% 40% at 50% 0,#7b5cff33,transparent),radial-gradient(ellipse 60% 30% at 20% 30%,#ffd56a1c,transparent)}
 
-.app{position:fixed;inset:0;z-index:1;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;max-width:720px;margin:0 auto;
- padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
-.bank{display:flex;gap:14px;text-shadow:0 1px 3px #000}
+.app{position:fixed;inset:0;z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.tex{background-color:var(--panel);background-image:var(--noise),var(--grain),linear-gradient(#ffffff14,#0000 45%,#0000004d);background-size:180px 180px,600px 240px,100% 100%;transition:background-color .8s}
+.tex.stitched{box-shadow:inset 0 0 0 7px var(--panel),inset 0 0 0 8.5px var(--stitch)}
+.topP{border-bottom:3px solid var(--trim);box-shadow:0 6px 18px #000a;position:relative;z-index:2;padding:calc(var(--sat) + 4px) calc(12px + var(--sar)) 6px calc(12px + var(--sal))}
+.botP{border-top:3px solid var(--trim);box-shadow:0 -6px 18px #000a;position:relative;z-index:2;padding:6px calc(12px + var(--sar)) calc(var(--sab) + 10px) calc(12px + var(--sal))}
+.in{max-width:640px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px}
+.bank{display:flex;gap:14px;text-shadow:0 1px 2px #000}
 .bank b{display:block;font-size:19px;font-weight:800;line-height:1.1;white-space:nowrap}
 .bank span{font-size:12px;color:var(--mute)}
 .icons{display:flex;gap:6px}
-.ic{width:44px;height:44px;border-radius:12px;background:#0008;border:1px solid #ffffff1c;display:grid;place-items:center}
+.ic{width:44px;height:44px;border-radius:12px;background:#0000004d;border:1px solid #ffffff26;box-shadow:inset 0 1px 0 #ffffff1f,0 2px 4px #0006;display:grid;place-items:center}
 .ic svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ic:active{background:#f2c14e33}
-.tag{display:flex;gap:8px;align-items:baseline;justify-content:center;font-size:13px;color:var(--mute);text-shadow:0 1px 3px #000;min-height:24px}
+.tag{display:flex;gap:8px;align-items:baseline;justify-content:center;font-size:13px;color:var(--mute);text-shadow:0 1px 2px #000;min-height:22px;padding-top:2px}
 .tag b{font-size:15px;color:var(--ink)}
-.stage{position:relative;margin:0 calc(-10px - env(safe-area-inset-right)) 0 calc(-10px - env(safe-area-inset-left))}
+.stage{position:relative}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
 .loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font:400 20px "Alfa Slab One",Georgia,serif;color:var(--gold)}
 .banner{position:absolute;left:0;right:0;top:40%;padding:0 10px;text-align:center;font:400 clamp(34px,10vw,64px)/1.05 "Alfa Slab One",Georgia,serif;color:var(--gold);text-shadow:0 4px 0 #6b3d00,0 0 30px #ffcf5a;pointer-events:none;opacity:0;text-wrap:balance}
@@ -76,7 +82,7 @@ body[data-scene=imperiale]{--bg:#0c061c}
 .rain{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
 .rain i{position:absolute;top:-60px;width:38px;height:38px;border-radius:50%;border:5px dashed #ffffffcc;box-shadow:0 3px 0 #0006;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(calc(100vh + 120px)) rotate(var(--r))}}
-.mid{text-align:center;padding:2px 4px 8px;text-shadow:0 1px 4px #000;min-height:52px}
+.mid{text-align:center;padding:2px 4px 8px;text-shadow:0 1px 3px #000;min-height:56px}
 .msg{font:400 clamp(17px,5vw,22px)/1.15 "Alfa Slab One",Georgia,serif;color:var(--gold);text-wrap:balance}
 .sub{font-size:13px;color:var(--mute);margin-top:2px;text-wrap:balance}
 .bar{display:flex;gap:8px;align-items:center}
@@ -94,6 +100,7 @@ body[data-scene=imperiale]{--bg:#0c061c}
 <div class="rain" id="rain" aria-hidden="true"></div>
 
 <div class="app">
+ <div class="topP tex" id="topP"><div class="in">
   <div class="top">
     <div class="bank"><div><b id="chips">500</b><span>chips</span></div><div><b id="best">500</b><span>best</span></div></div>
     <nav class="icons" aria-label="Menu">
@@ -104,31 +111,35 @@ body[data-scene=imperiale]{--bg:#0c061c}
     </nav>
   </div>
   <div class="tag"><span>Dealer</span><b id="hHand">—</b></div>
+ </div></div>
   <div class="stage" id="stage">
     <canvas id="cv" aria-label="Game table: tap your dice to keep them"></canvas>
     <div class="banner" id="banner"></div>
     <div class="loading" id="loading">Setting up the table…</div>
   </div>
+  <div class="botP tex" id="botP"><div class="in">
   <div class="tag"><span>You</span><b id="pHand">—</b></div>
   <div>
     <div class="mid"><div class="msg" id="msg">Pick your bet and roll</div><div class="sub" id="sub">Two rolls each: after the first, tap the dice you want to keep.</div></div>
     <div class="bar" id="bar"></div>
   </div>
+ </div></div>
 </div>
 
 <style>
-.sheet{position:fixed;inset:0;z-index:7;display:flex;align-items:flex-end;justify-content:center}
+.sheet{position:fixed;inset:0;z-index:7;display:flex}
 .sheet[hidden]{display:none}
 .back{position:absolute;inset:0;background:#000a;animation:fade .25s}
-.panel{position:relative;width:min(100%,620px);max-height:86svh;display:flex;flex-direction:column;background:#140c08;border:1px solid #ffffff1c;border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -10px 40px #000c;animation:up .3s cubic-bezier(.2,.9,.3,1);padding-bottom:env(safe-area-inset-bottom)}
+.panel{position:relative;width:100%;height:100%;display:flex;flex-direction:column;animation:up .32s cubic-bezier(.2,.9,.3,1)}
 @keyframes up{from{transform:translateY(100%)}}
-.shHead{display:flex;align-items:center;justify-content:space-between;padding:14px 14px 6px 18px}
-.shHead h2{font:400 22px/1.1 "Alfa Slab One",Georgia,serif;color:var(--gold);margin:0}
-.x{width:44px;height:44px;border-radius:12px;background:#ffffff12;font-size:26px;line-height:1}
-.shBody{overflow-y:auto;padding:6px 14px 18px;-webkit-overflow-scrolling:touch}
+.shHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(var(--sat) + 8px) calc(14px + var(--sar)) 10px calc(18px + var(--sal));border-bottom:3px solid var(--trim);box-shadow:0 6px 18px #0009;position:relative;z-index:1}
+.shHead h2{font:400 26px/1.1 "Alfa Slab One",Georgia,serif;color:var(--gold);margin:0;text-shadow:0 2px 0 #0008}
+.x{width:44px;height:44px;border-radius:12px;background:#0000004d;border:1px solid #ffffff26;font-size:28px;line-height:1}
+.shBody{flex:1;overflow-y:auto;padding:14px calc(14px + var(--sar)) calc(var(--sab) + 20px) calc(14px + var(--sal));-webkit-overflow-scrolling:touch;background:#00000059}
+.shBody>*{max-width:640px;margin-left:auto;margin-right:auto}
 .note{font-size:13px;color:var(--mute);margin:0 4px 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.card{width:100%;text-align:left;border-radius:14px;padding:10px;background:#ffffff0f;display:flex;gap:10px;align-items:center;min-height:68px;border:2px solid transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.card{width:100%;text-align:left;border-radius:14px;padding:10px;background:#0000004d;box-shadow:inset 0 1px 0 #ffffff14;display:flex;gap:10px;align-items:center;min-height:68px;border:2px solid transparent}
 .card[aria-pressed=true]{border-color:var(--gold);background:#f2c14e1f}
 .card.armed{border-color:#7CFFB2;background:#7CFFB21a}
 .card:disabled{cursor:default;opacity:.6}
@@ -138,7 +149,7 @@ body[data-scene=imperiale]{--bg:#0c061c}
 .sw{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;box-shadow:inset -2px -3px 0 #0005,0 2px 4px #0006}
 .card img{flex:none;width:44px;height:44px;border-radius:9px;box-shadow:0 2px 4px #0008}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.stats div{background:#ffffff0f;border-radius:12px;padding:10px;text-align:center}
+.stats div{background:#0000004d;border-radius:12px;padding:10px;text-align:center}
 .stats b{display:block;font-size:22px;font-weight:800}
 .stats span{font-size:12px;color:var(--mute)}
 .rules{font-size:14px;color:#e8dcc6;margin:0 2px 10px}
@@ -146,13 +157,12 @@ table{width:100%;border-collapse:collapse}
 td{padding:7px 2px;border-bottom:1px solid #ffffff18;font-size:14px}td:last-child{text-align:right;white-space:nowrap;color:var(--gold);font-weight:700}
 .set{display:grid;gap:10px}
 .danger{background:none;color:#ff9a9a;text-decoration:underline;font-size:14px;min-height:44px;width:100%}
-.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-160%);background:var(--gold);color:#2b170b;font-weight:800;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px #000a;transition:transform .4s;z-index:9;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;top:calc(var(--sat) + 56px);transform:translate(-50%,-160%);background:var(--gold);color:#2b170b;font-weight:800;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px #000a;transition:transform .4s;z-index:9;max-width:92vw;text-align:center}
 .toast.on{transform:translate(-50%,0)}
 </style>
 <div class="sheet" id="sheet" hidden>
-  <div class="back" data-close></div>
-  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="shT">
-    <div class="shHead"><h2 id="shT"></h2><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="panel tex" role="dialog" aria-modal="true" aria-labelledby="shT">
+    <div class="shHead tex"><h2 id="shT"></h2><button class="x" data-close aria-label="Close">×</button></div>
     <div class="shBody" id="shB"></div>
   </div>
 </div>
@@ -300,7 +310,9 @@ function box(sx,sy,sz,x,y,z,mat,shadow=true){const m=new THREE.Mesh(new THREE.Bo
   // sponda interna tra tavolo e vaschetta
   box(W,.5,IW,0,.21,sz*(D/2+IW/2),woodMat);box(W+.01,.05,IW+.03,0,.47,sz*(D/2+IW/2),trimMat,false);
   // fondo della vaschetta
-  const t=new THREE.Mesh(new THREE.PlaneGeometry(W,LG),trayMat);t.rotation.x=-Math.PI/2;t.position.set(0,.004,sz*ZT);t.receiveShadow=true;scene.add(t)});
+  const t=new THREE.Mesh(new THREE.PlaneGeometry(W,LG),trayMat);t.rotation.x=-Math.PI/2;t.position.set(0,.004,sz*ZT);t.receiveShadow=true;scene.add(t);
+  // divisori: cinque scomparti, uno per dado
+  for(let k=1;k<5;k++){const x=-W/2+k*W/5;box(.09,.4,LG,x,.2,sz*ZT,woodMat);box(.11,.04,LG+.01,x,.41,sz*ZT,trimMat,false)}});
 const base=new THREE.Mesh(new THREE.BoxGeometry(W+RT*2+.5,.5,OUT*2+RT*2+.5),baseMat);base.position.y=-.29;base.receiveShadow=true;scene.add(base);
 
 /* fisica */
@@ -360,7 +372,7 @@ const SLOTUP=[[0,1,0],[0,1,0],[0,0,-1],[0,0,1],[0,1,0],[0,1,0]].map(a=>new THREE
 const UPRIGHT=SLOTN.map((n,k)=>{const u=SLOTUP[k],r=new THREE.Vector3().crossVectors(n,u);
   const Ml=new THREE.Matrix4().makeBasis(n,u,r),Mt=new THREE.Matrix4().makeBasis(new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,-1),new THREE.Vector3(-1,0,0));
   return new THREE.Quaternion().setFromRotationMatrix(Mt.multiply(Ml.transpose()))});
-const slotPos=(w,i)=>new THREE.Vector3((i-2)*1.13,HALF+.005,(w==='p'?1:-1)*ZT);
+const slotPos=(w,i)=>new THREE.Vector3((i-2)*W/5,HALF+.005,(w==='p'?1:-1)*ZT);
 let animCount=0;
 function tween(d,p1,q1,dur=420,arc=.9){if(d.anim){const o=d.anim;d.anim=null;animCount--;o.res()}
   return new Promise(res=>{animCount++;d.anim={p0:d.mesh.position.clone(),q0:d.mesh.quaternion.clone(),p1,q1,t0:performance.now(),dur,arc,res}})}
@@ -471,7 +483,8 @@ function buildRoom(){
   if(woodMat.map)woodMat.map.dispose();woodMat.map=canvasTex(woodCanvas(r.wood),[3,1]);woodMat.needsUpdate=true;
   trimMat.color.set(r.trim);trimMat.metalness=r.trimMetal;baseMat.color.set(r.wood).multiplyScalar(.35);
   key.color.setHex(r.key);hemi.color.setHex(r.hemi[0]);hemi.groundColor.setHex(r.hemi[1]);lamp.color.setHex(r.lamp);lamp.intensity=r.lampI;
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bg').trim()||'#1f1209';
+  const lux=id==='grancasino'||id==='imperiale';document.querySelectorAll('.tex').forEach(e=>e.classList.toggle('stitched',lux));
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--panel').trim()||'#4a2a15';
 }
 
 /* ================= UI ================= */
