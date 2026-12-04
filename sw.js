@@ -1,6 +1,7 @@
 // Fa funzionare il gioco anche offline.
-const CACHE = 'poker-dadi-v3';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'poker-dadi-3d-v1';
+const FILES = ['./', './index.html', './three.module.js', './three.core.js', './cannon-es.js',
+  './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
