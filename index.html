@@ -93,6 +93,9 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
 .ic:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 #000a,0 1px 2px #0006}
 .ic svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ic:active{background:#f2c14e33}
+.hand{display:flex;justify-content:center;align-items:center;gap:8px;height:22px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#c9b591;text-shadow:0 1px 0 #000c;white-space:nowrap;overflow:hidden}
+.hand b{font-size:15px;letter-spacing:0;text-transform:none;color:#f6e6bd}
+.botP .hand{margin-bottom:3px}
 .hl{position:absolute;left:50%;top:0;transform:translate(-50%,0);display:flex;gap:6px;align-items:baseline;padding:3px 10px;border-radius:10px;background:#000000a6;font-size:12px;color:var(--mute);white-space:nowrap;pointer-events:none;z-index:1}
 .hl b{font-size:14px;color:var(--ink)}
 .tag{display:flex;gap:8px;align-items:baseline;justify-content:center;font-size:13px;color:var(--mute);text-shadow:0 1px 0 #000c;min-height:22px;padding-top:2px}
@@ -129,6 +132,7 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
 .btn:disabled{opacity:.5;cursor:default;transform:none}
 </style>
 <div class="scene" id="scene"></div>
+<span id="hHand" hidden></span><span id="pHand" hidden></span>
 <div class="toast" id="toast" role="status"></div>
 <div class="rain" id="rain" aria-hidden="true"></div>
 
@@ -143,8 +147,6 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
   <div class="stage" id="stage">
     <canvas id="cv" aria-label="Game table: tap your dice to keep them"></canvas>
     <div class="result" id="result" role="status"><b id="rT"></b><span id="rS"></span></div>
-    <div class="hl" id="hlH"><span>Dealer</span><b id="hHand">—</b></div>
-    <div class="hl" id="hlP"><span>You</span><b id="pHand">—</b></div>
     <div class="banner" id="banner"></div>
     <div class="loading" id="loading">Setting up the table…</div>
   </div>
@@ -274,8 +276,7 @@ const ROOM={
  imperiale:{felt:['#5a3da0','#1f1240'],wood:'#a77b25',trim:'#ffe08a',trimMetal:.95,key:0xd6e0ff,hemi:[0xcfd8ff,0x1a1036],lamp:0xb9a8ff,lampI:10}};
 const SUITCOL=['#1d1d1d','#c2262e','#c2262e','#1d1d1d','#c2262e','#1d1d1d'];
 const SETS=[
- {id:'classico',n:'Ivory',price:0,mode:'cards',bg:['#fffcf3','#efe4cc'],ink:['#111111','#c01822','#111111','#173f9a','#b0141e','#111111'],rough:.32,bump:3.2,phys:{clearcoat:.7,clearcoatRoughness:.22,sheen:.35,sheenRoughness:.5,sheenColor:new THREE.Color(0xfff4dc)}},
- {id:'lettere',n:'Letters',price:0,mode:'letter',bg:['#fffdf6','#e6d9bd'],ink:['#1d1d1d','#c2262e','#1f6fb8','#1d7a43','#c2262e','#1d1d1d'],rough:.42},
+ {id:'classico',n:'Ivory',price:0,mode:'letter',bg:['#fffdf6','#e6d9bd'],ink:['#1d1d1d','#c2262e','#1f6fb8','#1d7a43','#c2262e','#1d1d1d'],rough:.42},
  {id:'punti',n:'Classic Pips',price:300,mode:'pips',bg:['#ffffff','#e0e0e0'],ink:['#c2262e','#161616','#161616','#161616','#161616','#161616'],rough:.35},
  {id:'carte',n:'Card Suits',price:800,mode:'suit',bg:['#fffdf6','#ebe1cb'],ink:SUITCOL,rough:.42},
  {id:'smeraldo',n:'Emerald',price:1500,mode:'letter',bg:['#46d692','#0f6b41'],ink:'#ffffff',rough:.22},
@@ -672,7 +673,7 @@ cv.addEventListener('pointerup',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e
 
 /* etichette delle mani agganciate ai bordi del feltro */
 const tagV=new THREE.Vector3();
-function placeTags(){const h=stage.clientHeight;
+function placeTags(){return;const h=stage.clientHeight;
   tagV.set(0,0,-D/2+.12).project(camera);$('hlH').style.top=((1-tagV.y)/2*h)+'px';
   tagV.set(0,0,D/2-.12).project(camera);$('hlP').style.top=((1-tagV.y)/2*h)+'px';$('hlP').style.transform='translate(-50%,-100%)'}
 /* ciclo di disegno */
@@ -748,19 +749,21 @@ const SHEETS={
     return '<div class="set">'+m.map(([k,t,d,ic])=>`<button class="card" ${k==='play'?'data-back':'data-go="'+k+'"'}><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800;font-size:20px">${ic}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')+'</div>'}},
   stats:{t:'Stats',html(){return `<div class="stats"><div><b>${S.hands}</b><span>hands</span></div><div><b>${S.wins}</b><span>won</span></div><div><b>${S.maxStreak}</b><span>best streak</span></div></div><p class="note" style="text-align:center">Chips ${fmt(S.chips)} · best ${fmt(S.best)}</p>`}},
   help:{t:'Help',html(){
-    return `<p class="rules">Faces: 9, 10, J, Q, K, A, drawn like playing cards (pips 1 to 6 on the pip dice). Roll all five dice, tap the ones to keep (they go to the tray in front of you; tap again to put them back) and reroll the rest once. Then the dealer rolls straight into its own strip at the top. Use Back to reach the menu (rooms, dice shop, stats, settings). Higher hand wins; on equal hands the higher dice win. A tie returns your bet. A straight is five in a row: 9‑10‑J‑Q‑K or 10‑J‑Q‑K‑A; five different dice with a gap (for example A‑K‑Q‑10‑9) are Nothing, the lowest hand. A straight beats a full house, because with dice it is rarer.</p>
+    return `<p class="rules">Faces: 9, 10, J, Q, K, A (pips 1 to 6 on the pip dice). Roll all five dice, tap the ones to keep (they go to the tray in front of you; tap again to put them back) and reroll the rest once. Then the dealer rolls straight into its own strip at the top. Use Back to reach the menu (rooms, dice shop, stats, settings). Higher hand wins; on equal hands the higher dice win. A tie returns your bet. A straight is five in a row: 9‑10‑J‑Q‑K or 10‑J‑Q‑K‑A; five different dice with a gap (for example A‑K‑Q‑10‑9) are Nothing, the lowest hand. A straight beats a full house, because with dice it is rarer.</p>
     <table>`+H.slice().reverse().map(([n,m])=>`<tr><td>${n}</td><td>pays ${m}× your bet</td></tr>`).join('')+'</table>'}},
   settings:{t:'Settings',html(){
     return `<div class="set">
       <button class="card" id="snd" aria-pressed="${!S.mute}"><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800">${S.mute?'×':'♪'}</span><span><b>Sound</b><small>${S.mute?'Off — tap to turn on':'On — tap to turn off'}</small></span></button>
       <button class="card" id="shake" aria-pressed="${shakeOn}"><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800;font-size:20px">≋</span><span><b>Shake to roll</b><small>${shakeMsg||(shakeOn?'On: the harder you shake, the harder you throw':'Tap to turn on the motion sensor')}</small></span></button>
-      <p class="note" style="text-align:center;margin-top:6px">Version 25</p>
+      <p class="note" style="text-align:center;margin-top:6px">Version 28</p>
       <button class="danger" id="reset">${resetArmed?'Tap again to confirm':'Start over (you also lose rooms and dice)'}</button></div>`}}
 };
 let sheetParent=null;
 function openSheet(k,parent=null){sheetParent=parent;sheetNow=k;armed=null;resetArmed=false;$('sheet').hidden=false;renderSheet();setTimeout(()=>{const x=document.querySelector('#sheet .x');if(x)x.focus()},50)}
 function closeSheet(){sheetNow=null;sheetParent=null;armed=null;resetArmed=false;$('sheet').hidden=true}
-function renderSheet(){if(!sheetNow)return;const sh=SHEETS[sheetNow];$('shT').textContent=sh.t;const b=$('shB'),y=b.scrollTop;b.innerHTML=sh.html();b.scrollTop=y}
+function renderSheet(){if(!sheetNow)return;const sh=SHEETS[sheetNow];$('shT').textContent=sh.t;
+  // nel menu principale il tasto Back non serve: si torna al tavolo con la prima voce
+  document.querySelector('#sheet .shHead [data-back]').style.visibility=sheetNow==='menu'?'hidden':'visible';const b=$('shB'),y=b.scrollTop;b.innerHTML=sh.html();b.scrollTop=y}
 
 function render(){
   buildRoom();
