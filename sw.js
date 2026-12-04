@@ -1,5 +1,5 @@
 // Fa funzionare il gioco anche offline.
-const CACHE = 'poker-dadi-v1';
+const CACHE = 'poker-dadi-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

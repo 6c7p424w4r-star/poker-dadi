@@ -266,8 +266,8 @@ async function stand(){
   const res=cmp(pe,be);S.hands++;
   if(pe.rank>=5)S.poker=true;
   if(res>0){const m=H[pe.rank][1],win=S.bet*m;S.chips+=S.bet+win;S.wins++;S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);
-    drawDice($('player'),P,{win:true});setMsg('Hai vinto '+fmt(win)+' fiches!',pe.name+' batte '+be.name.toLowerCase()+(m>1?' · paga '+m+'×':'')+(S.streak>1?' · serie di '+S.streak:'')+'.')}
-  else if(res<0){S.streak=0;drawDice($('house'),B,{win:true});setMsg('Vince il banco',be.name+' batte '+pe.name.toLowerCase()+'.')}
+    drawDice($('player'),P,{win:true});setMsg('Hai vinto '+fmt(win)+' fiches!',(pe.rank===be.rank?pe.name+' contro '+be.name.toLowerCase()+', ma i tuoi dadi sono più alti':pe.name+' batte '+be.name.toLowerCase())+(m>1?' · paga '+m+'×':'')+(S.streak>1?' · serie di '+S.streak:'')+'.')}
+  else if(res<0){S.streak=0;drawDice($('house'),B,{win:true});setMsg('Vince il banco',(pe.rank===be.rank?be.name+' contro '+pe.name.toLowerCase()+', ma i dadi del banco sono più alti':be.name+' batte '+pe.name.toLowerCase())+'.')}
   else{S.chips+=S.bet;setMsg('Pareggio','Puntata restituita.')}
   const bs=tab().bets;if(S.bet>S.chips)S.bet=[...bs].reverse().find(v=>v<=S.chips)||bs[0];
   save();phase='bet';busy=false;render();
