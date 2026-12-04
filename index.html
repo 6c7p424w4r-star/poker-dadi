@@ -67,15 +67,15 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
 .app{position:fixed;top:0;left:0;right:0;height:var(--appH,100dvh);z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .tex{background-color:var(--panel);background-image:var(--noise),var(--grain),linear-gradient(#ffffff14,#0000 45%,#0000004d);background-size:180px 180px,400px 200px,100% 100%;transition:background-color .8s}
 .tex.stitched{box-shadow:inset 0 0 0 7px var(--panel),inset 0 0 0 8.5px var(--stitch)}
-.topP{border-bottom:3px solid var(--trim);box-shadow:0 6px 18px #000a,inset 0 -1px 0 #ffffff24,inset 0 -6px 10px #0000004d;position:relative;z-index:2;padding:calc(var(--sat) + 4px) calc(12px + var(--sar)) 6px calc(12px + var(--sal))}
+.topP{border-bottom:3px solid var(--trim);box-shadow:0 6px 18px #000a,inset 0 -1px 0 #ffffff24,inset 0 -6px 10px #0000004d;position:relative;z-index:2;padding:calc(var(--sat) + 4px) calc(12px + var(--sar)) 5px calc(12px + var(--sal))}
 /* app da Home: iOS sfuma la fascia subito sotto la barra di stato; i contenuti partono sotto */
 /* vale ogni volta che c'è una zona sicura in alto (Dynamic Island), anche se iOS non segnala l'app come "da Home" */
 .topP{padding-top:calc(var(--sat) * 1.5 + 4px)!important}
 .shHead{padding-top:calc(var(--sat) * 1.5 + 8px)!important}
 .toast{top:calc(var(--sat) * 1.5 + 60px)!important}
-.botP{border-top:3px solid var(--trim);box-shadow:0 -6px 18px #000a,inset 0 1px 0 #ffffff24,inset 0 6px 10px #0000004d;position:relative;z-index:2;padding:6px calc(12px + var(--sar)) calc(var(--sab) + 10px) calc(12px + var(--sal))}
+.botP{border-top:3px solid var(--trim);box-shadow:0 -6px 18px #000a,inset 0 1px 0 #ffffff24,inset 0 6px 10px #0000004d;position:relative;z-index:2;padding:5px calc(12px + var(--sar)) calc(var(--sab) + 4px) calc(12px + var(--sal))}
 .in{max-width:640px;margin:0 auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
 .bank{display:flex;gap:16px}
 .bank b{display:block;font:400 21px/1.1 "Alfa Slab One",Georgia,serif;color:var(--gold);white-space:nowrap;font-synthesis:none;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 .bank b{transform-origin:0 60%}
@@ -84,10 +84,12 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
 @keyframes cntDown{30%{color:#ff9a8a;transform:translateY(2px)}}
 .bank span{font-size:12px;color:var(--mute);text-shadow:0 1px 0 #000c}
 .icons{display:flex;gap:6px}
-.ic{width:44px;height:44px;border-radius:12px;background:linear-gradient(#ffffff14,#00000038);border:1px solid #ffffff2e;box-shadow:inset 0 1px 0 #ffffff33,0 3px 0 #000a,0 5px 8px #0006;display:grid;place-items:center;transition:transform .08s,box-shadow .08s}
+.ic{width:42px;height:42px;border-radius:12px;background:linear-gradient(#ffffff14,#00000038);border:1px solid #ffffff2e;box-shadow:inset 0 1px 0 #ffffff33,0 3px 0 #000a,0 5px 8px #0006;display:grid;place-items:center;transition:transform .08s,box-shadow .08s}
 .ic:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 #000a,0 1px 2px #0006}
 .ic svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ic:active{background:#f2c14e33}
+.hl{position:absolute;left:50%;top:0;transform:translate(-50%,0);display:flex;gap:6px;align-items:baseline;padding:3px 10px;border-radius:10px;background:#000000a6;font-size:12px;color:var(--mute);white-space:nowrap;pointer-events:none;z-index:1}
+.hl b{font-size:14px;color:var(--ink)}
 .tag{display:flex;gap:8px;align-items:baseline;justify-content:center;font-size:13px;color:var(--mute);text-shadow:0 1px 0 #000c;min-height:22px;padding-top:2px}
 .tag b{font-size:15px;color:var(--ink)}
 .stage{position:relative}
@@ -106,16 +108,17 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
 .rain{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
 .rain i{position:absolute;top:-60px;width:38px;height:38px;border-radius:50%;border:5px dashed #ffffffcc;box-shadow:0 3px 0 #0006;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(calc(100vh + 120px)) rotate(var(--r))}}
-.mid{text-align:center;padding:2px 4px 8px;text-shadow:0 1px 0 #000c;min-height:52px}
+.mid{text-align:center;padding:0 4px 6px;text-shadow:0 1px 0 #000c;min-height:38px}
+.sub:empty{display:none}
 .msg{font:400 clamp(17px,5vw,22px)/1.15 "Alfa Slab One",Georgia,serif;color:var(--gold);text-wrap:balance}
 .sub{font-size:13px;color:var(--mute);margin-top:2px;text-wrap:balance}
 .bar{display:flex;gap:8px;align-items:center}
 .bets{display:flex;gap:6px;flex:none}
-.chip{width:44px;height:44px;border-radius:50%;font-weight:800;font-size:12px;color:#fff;border:3px dashed #ffffffaa;box-shadow:0 3px 0 #0006;background:var(--c);white-space:nowrap;padding:0}
+.chip{width:42px;height:42px;border-radius:50%;font-weight:800;font-size:12px;color:#fff;border:3px dashed #ffffffaa;box-shadow:0 3px 0 #0006;background:var(--c);white-space:nowrap;padding:0}
 .chip[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:2px}
 .chip:disabled{opacity:.35;cursor:default}
 .chip{transition:transform .08s,box-shadow .08s}.chip:not(:disabled):active{transform:translateY(3px);box-shadow:0 0 0 #0006}
-.btn{flex:1;min-height:52px;border-radius:14px;font-weight:800;font-size:17px;background:var(--gold);color:#2b170b;box-shadow:0 4px 0 #a8791d;white-space:nowrap;padding:0 10px}
+.btn{flex:1;min-height:48px;border-radius:14px;font-weight:800;font-size:17px;background:var(--gold);color:#2b170b;box-shadow:0 4px 0 #a8791d;white-space:nowrap;padding:0 10px}
 .btn.alt{background:#efe6d2;box-shadow:0 4px 0 #a99b7c}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a8791d}
 .btn:disabled{opacity:.5;cursor:default;transform:none}
@@ -135,16 +138,16 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
       <button class="ic" data-open="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
     </nav>
   </div>
-  <div class="tag"><span>Dealer</span><b id="hHand">—</b></div>
- </div></div>
+</div></div>
   <div class="stage" id="stage">
     <canvas id="cv" aria-label="Game table: tap your dice to keep them"></canvas>
     <div class="result" id="result" role="status"><b id="rT"></b><span id="rS"></span></div>
+    <div class="hl" id="hlH"><span>Dealer</span><b id="hHand">—</b></div>
+    <div class="hl" id="hlP"><span>You</span><b id="pHand">—</b></div>
     <div class="banner" id="banner"></div>
     <div class="loading" id="loading">Setting up the table…</div>
   </div>
   <div class="botP tex" id="botP"><div class="in">
-  <div class="tag"><span>You</span><b id="pHand">—</b></div>
   <div>
     <div class="mid"><div class="msg" id="msg">Pick your bet and roll</div><div class="sub" id="sub">Two rolls each: after the first, tap the dice you want to keep.</div></div>
     <div class="bar" id="bar"></div>
@@ -319,7 +322,7 @@ hemi.intensity=.6;scene.environmentIntensity=.45;
 // aspetta che le barre abbiano l'altezza definitiva prima di misurare lo spazio del tavolo
 try{await Promise.race([document.fonts.ready,wait(1500)])}catch(e){}
 await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-const W=6.2,DS=.78,HALF=DS/2,LG=1.05,IW=.14,LGH=.72,HS=.74;// LGH/HS: vaschetta e dadi del banco più piccoli
+const W=6.2,DS=.78,HALF=DS/2,LG=1.05,IW=.14,LGH=.68,HS=.68;// LGH/HS: vaschetta e dadi del banco più piccoli
 // profondità del tavolo scelta per riempire lo spazio disponibile (app solo in verticale)
 const D=(()=>{const st=document.getElementById('stage'),w=st.clientWidth||393,h=st.clientHeight||540,outW=W+2*.42+.24;
   return Math.max(5.2,Math.min(9.4,outW*h/w-(2*IW+LG+LGH+2*.42)-.24))})();// LG: profondità della vaschetta, IW: spessore sponda interna
@@ -489,7 +492,7 @@ function layoutTray(w,fresh){
   const list=trayOrder(dice[w].filter(d=>d.where==='tray'));
   return Promise.all(list.map((d,k)=>{const p=slotPos(w,k);
     if(d!==fresh&&!d.anim&&d.mesh.position.distanceTo(p)<.01)return null;
-    return tween(d,p,UPRIGHT[SLOTVAL.indexOf(d.val)],d===fresh?420:300,d===fresh?.9:.25)}));
+    return tween(d,p,UPRIGHT[SLOTVAL.indexOf(d.val)],d===fresh?420:300,w==='h'?.1:(d===fresh?.9:.25))}));
 }
 async function toTray(d){
   if(d.where==='tray')return;
@@ -557,6 +560,11 @@ cv.addEventListener('pointerup',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e
   const hit=ray.intersectObjects(dice.p.filter(d=>d.mesh.visible&&!d.anim).map(d=>d.mesh))[0];if(!hit)return;
   const d=dice.p[hit.object.userData.i];if(d.where==='table')toTray(d);else if(d.where==='tray')toTable(d);updateHoldHint()});
 
+/* etichette delle mani agganciate ai bordi del feltro */
+const tagV=new THREE.Vector3();
+function placeTags(){const h=stage.clientHeight;
+  tagV.set(0,0,-D/2+.12).project(camera);$('hlH').style.top=((1-tagV.y)/2*h)+'px';
+  tagV.set(0,0,D/2-.12).project(camera);$('hlP').style.top=((1-tagV.y)/2*h)+'px';$('hlP').style.transform='translate(-50%,-100%)'}
 /* ciclo di disegno */
 let last=performance.now();
 function loop(now){
@@ -571,6 +579,7 @@ function loop(now){
   const f=1-Math.exp(-dt*2.6);camNow.z+=(camGoal.z-camNow.z)*f;camNow.k+=(camGoal.k-camNow.k)*f;
   const dist=baseDist*camNow.k;target.set(0,0,camNow.z+CZ);camera.position.set(0,dist,camNow.z+CZ);camera.lookAt(target);
   if(pLife>0){pLife-=dt;for(let i=0;i<PN;i++){pVel[i*3+1]-=18*dt;pPos[i*3]+=pVel[i*3]*dt;pPos[i*3+1]+=pVel[i*3+1]*dt;pPos[i*3+2]+=pVel[i*3+2]*dt}pGeo.attributes.position.needsUpdate=true;pMat.opacity=Math.min(1,pLife)}else pMat.opacity=0;
+  placeTags();
   renderer.render(scene,camera);
   requestAnimationFrame(loop);
 }
@@ -623,7 +632,7 @@ const SHEETS={
     return `<div class="set">
       <button class="card" id="snd" aria-pressed="${!S.mute}"><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800">${S.mute?'×':'♪'}</span><span><b>Sound</b><small>${S.mute?'Off — tap to turn on':'On — tap to turn off'}</small></span></button>
       <button class="card" id="shake" aria-pressed="${shakeOn}"><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800;font-size:20px">≋</span><span><b>Shake to roll</b><small>${shakeMsg||(shakeOn?'On: the harder you shake, the harder you throw':'Tap to turn on the motion sensor')}</small></span></button>
-      <p class="note" style="text-align:center;margin-top:6px">Version 13</p>
+      <p class="note" style="text-align:center;margin-top:6px">Version 14</p>
       <button class="danger" id="reset">${resetArmed?'Tap again to confirm':'Start over (you also lose rooms and dice)'}</button></div>`}}
 };
 function openSheet(k){sheetNow=k;armed=null;resetArmed=false;$('sheet').hidden=false;renderSheet();setTimeout(()=>{const x=document.querySelector('#sheet .x');if(x)x.focus()},50)}
@@ -652,7 +661,8 @@ function countTo(id,val){const el=$(id);if(shown[id]===null){shown[id]=val;el.te
   const from=shown[id];if(from===val)return;shown[id]=val;el.classList.remove('up','down');void el.offsetWidth;el.classList.add(val>from?'up':'down');
   const t0=performance.now(),dur=Math.min(1300,380+Math.abs(val-from)*1.5);
   const step=now=>{if(shown[id]!==val)return;const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(val-from)*e));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-function setMsg(m,s){$('msg').textContent=m;$('sub').textContent=s||''}
+function setMsg(m,s){$('msg').textContent=m;$('sub').textContent=s||(shakeOn&&phase==='bet'?'Shake the phone or tap Roll.':'')}
+function updateShakeHint(){if(phase==='bet'&&!$('sub').textContent&&shakeOn)$('sub').textContent='Shake the phone or tap Roll.';if(!shakeOn&&$('sub').textContent==='Shake the phone or tap Roll.')$('sub').textContent=''}
 function showResult(kind,t,s){const r=$('result');r.className='result '+kind;$('rT').textContent=t;$('rS').textContent=s;void r.offsetWidth;r.classList.add('on')}
 function hideResult(){$('result').classList.remove('on')}
 function bannerShow(t){const b=$('banner');b.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
@@ -666,9 +676,9 @@ const valsOf=w=>dice[w].map(d=>d.val);
 async function dealerToss(idx){
   for(const i of idx){const d=dice.h[i];d.val=Math.floor(Math.random()*6);
     const at=d.where==='tray'?d.mesh.position.clone():slotPos('h',i);
-    d.where='tray';d.mesh.visible=true;d.mesh.position.copy(at).add(new THREE.Vector3(0,1.8,0));
+    d.where='tray';d.mesh.visible=true;d.mesh.position.copy(at).add(new THREE.Vector3(0,.35,0));
     d.mesh.quaternion.setFromEuler(new THREE.Euler(Math.random()*6.3,Math.random()*6.3,Math.random()*6.3));
-    tween(d,at,UPRIGHT[SLOTVAL.indexOf(d.val)],560,.3).then(()=>clack(.32,true));await wait(110)}
+    tween(d,at,UPRIGHT[SLOTVAL.indexOf(d.val)],480,.12).then(()=>clack(.32,true));await wait(110)}
   await animsDone();await wait(200);await layoutTray('h');
 }
 async function allToTray(w){for(const d of dice[w]){if(d.where==='table'){toTray(d);await wait(90)}}await animsDone()}
@@ -732,7 +742,7 @@ document.addEventListener('click',ev=>{
   if(t.id!=='reset'&&resetArmed){resetArmed=false;renderSheet()}
   if(!t.dataset.s&&armed){armed=null;renderSheet()}
   if(t.id==='snd'){S.mute=!S.mute;store.set('state',S);renderSheet();if(!S.mute)clack(.5,true);return}
-  if(t.id==='shake'){if(shakeOn){window.removeEventListener('devicemotion',onMotion);shakeOn=false;S.shake=false;shakeMsg='';store.set('state',S);renderSheet()}else enableShake();return}
+  if(t.id==='shake'){if(shakeOn){window.removeEventListener('devicemotion',onMotion);shakeOn=false;S.shake=false;shakeMsg='';store.set('state',S);renderSheet();updateShakeHint()}else enableShake();return}
   if(t.dataset.b&&phase==='bet'){S.bet=+t.dataset.b;save();chipSnd();render();setMsg('Bet: '+fmt(S.bet)+' chips','Tap Roll.');return}
   if(t.dataset.t&&phase==='bet'){closeSheet();if(t.dataset.t===S.table)return;S.table=t.dataset.t;S.bet=tab().bets[0];save();clearTable();render();setMsg('Welcome to the '+tab().n,'Bets from '+fmt(tab().bets[0])+' to '+fmt(tab().bets[3])+' chips.');return}
   if(t.dataset.s){const x=SETS.find(s=>s.id===t.dataset.s);
@@ -755,20 +765,24 @@ document.addEventListener('keydown',e=>{
   if(phase==='bet')start();else if(phase==='hold')reroll();e.preventDefault()});
 
 /* shake to roll: the harder you shake, the harder you throw */
-let shakeOn=false,lastA=null,lastShake=0,peak=0;
+let shakeOn=false,lastShake=0,hits=[],peak=0,motionSeen=false;
 function onMotion(e){
-  const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
-  if(lastA){const d=Math.abs(a.x-lastA.x)+Math.abs(a.y-lastA.y)+Math.abs(a.z-lastA.z),now=Date.now();
-    if(d>peak)peak=d;
-    if(d>26&&now-lastShake>1500&&!busy&&!sheetNow){lastShake=now;setTimeout(()=>{const s=Math.max(.75,Math.min(1.45,peak/40));peak=0;
-      if(phase==='bet'&&S.chips>=tab().bets[0]&&S.bet<=S.chips)start(s);else if(phase==='hold')reroll(s)},180)}}
-  lastA={x:a.x,y:a.y,z:a.z};
+  let m=0;const a=e.acceleration;
+  if(a&&a.x!=null)m=Math.hypot(a.x,a.y,a.z);
+  else{const g=e.accelerationIncludingGravity;if(!g||g.x==null)return;m=Math.abs(Math.hypot(g.x,g.y,g.z)-9.81)}
+  motionSeen=true;const now=Date.now();
+  if(m>10){hits.push(now);if(m>peak)peak=m}
+  hits=hits.filter(t=>now-t<700);if(!hits.length)peak=0;
+  if(hits.length>=3&&now-lastShake>1500&&!busy){lastShake=now;hits=[];const s=Math.max(.8,Math.min(1.45,peak/22));peak=0;
+    if(sheetNow)closeSheet();
+    if(phase==='bet'&&S.chips>=tab().bets[0]&&S.bet<=S.chips)start(s);else if(phase==='hold')reroll(s)}
 }
 async function enableShake(){
   try{
     if(typeof DeviceMotionEvent==='undefined'){shakeMsg='This device has no motion sensor';renderSheet();return}
     if(typeof DeviceMotionEvent.requestPermission==='function'){const r=await DeviceMotionEvent.requestPermission();if(r!=='granted'){shakeMsg='Permission denied: try again or use the buttons';renderSheet();return}}
-    window.addEventListener('devicemotion',onMotion);shakeOn=true;S.shake=true;shakeMsg='';store.set('state',S);renderSheet();
+    window.addEventListener('devicemotion',onMotion);shakeOn=true;S.shake=true;shakeMsg='';store.set('state',S);renderSheet();updateShakeHint();
+    setTimeout(()=>{if(shakeOn&&!motionSeen){shakeMsg='The phone is not sending motion data. Check that motion access is allowed for websites in iPhone Settings.';renderSheet()}},2500);
   }catch(e){shakeMsg='Motion sensor not available here';renderSheet()}
 }
 if(S.shake){document.addEventListener('click',function once(ev){document.removeEventListener('click',once,true);if(!shakeOn&&!ev.target.closest('#shake'))enableShake()},true)}
