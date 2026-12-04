@@ -1,5 +1,5 @@
 // Fa funzionare il gioco anche offline.
-const CACHE = 'poker-dadi-3d-v3';
+const CACHE = 'poker-dadi-3d-v4';
 const FILES = ['./', './index.html', './three.module.js', './three.core.js', './cannon-es.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
