@@ -1,5 +1,5 @@
 // Fa funzionare il gioco anche offline.
-const CACHE = 'dice-poker-v12';
+const CACHE = 'dice-poker-v13';
 const FILES = ['./', './index.html', './three.module.js', './three.core.js', './cannon-es.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
