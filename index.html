@@ -28,8 +28,8 @@
    COLOUR/TYPE: each room has its own felt, wood and light; gold accent; Alfa Slab One + Inter
    LAYOUT: slim top bar with icons, table filling the middle, one control strip at the bottom */
 :root{color-scheme:dark;--gold:#f2c14e;--ink:#f4efe2;--mute:#d8cdb8;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
- --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
- --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .42' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 -2.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.45'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:var(--appH,100%);overflow:hidden;color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 body{background:var(--bg,#1f1209)}
@@ -65,31 +65,38 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
 .aurora{inset:0;background:radial-gradient(ellipse 80% 40% at 50% 0,#7b5cff33,transparent),radial-gradient(ellipse 60% 30% at 20% 30%,#ffd56a1c,transparent)}
 
 .app{position:fixed;top:0;left:0;right:0;height:var(--appH,100dvh);z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.tex{background-color:var(--panel);background-image:var(--noise),var(--grain),linear-gradient(#ffffff14,#0000 45%,#0000004d);background-size:180px 180px,600px 240px,100% 100%;transition:background-color .8s}
+.tex{background-color:var(--panel);background-image:var(--noise),var(--grain),linear-gradient(#ffffff14,#0000 45%,#0000004d);background-size:180px 180px,400px 200px,100% 100%;transition:background-color .8s}
 .tex.stitched{box-shadow:inset 0 0 0 7px var(--panel),inset 0 0 0 8.5px var(--stitch)}
 .topP{border-bottom:3px solid var(--trim);box-shadow:0 6px 18px #000a;position:relative;z-index:2;padding:calc(var(--sat) + 4px) calc(12px + var(--sar)) 6px calc(12px + var(--sal))}
 .botP{border-top:3px solid var(--trim);box-shadow:0 -6px 18px #000a;position:relative;z-index:2;padding:6px calc(12px + var(--sar)) calc(var(--sab) + 10px) calc(12px + var(--sal))}
 .in{max-width:640px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px}
-.bank{display:flex;gap:14px;text-shadow:0 1px 2px #000}
+.bank{display:flex;gap:14px;text-shadow:0 1px 0 #000c}
 .bank b{display:block;font-size:19px;font-weight:800;line-height:1.1;white-space:nowrap}
 .bank span{font-size:12px;color:var(--mute)}
 .icons{display:flex;gap:6px}
 .ic{width:44px;height:44px;border-radius:12px;background:#0000004d;border:1px solid #ffffff26;box-shadow:inset 0 1px 0 #ffffff1f,0 2px 4px #0006;display:grid;place-items:center}
 .ic svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ic:active{background:#f2c14e33}
-.tag{display:flex;gap:8px;align-items:baseline;justify-content:center;font-size:13px;color:var(--mute);text-shadow:0 1px 2px #000;min-height:22px;padding-top:2px}
+.tag{display:flex;gap:8px;align-items:baseline;justify-content:center;font-size:13px;color:var(--mute);text-shadow:0 1px 0 #000c;min-height:22px;padding-top:2px}
 .tag b{font-size:15px;color:var(--ink)}
 .stage{position:relative}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
 .loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font:400 20px "Alfa Slab One",Georgia,serif;color:var(--gold)}
-.banner{position:absolute;left:0;right:0;top:40%;padding:0 10px;text-align:center;font:400 clamp(34px,10vw,64px)/1.05 "Alfa Slab One",Georgia,serif;color:var(--gold);text-shadow:0 4px 0 #6b3d00,0 0 30px #ffcf5a;pointer-events:none;opacity:0;text-wrap:balance}
+.result{position:absolute;left:50%;top:50%;width:min(80%,330px);transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;text-align:center;padding:16px 16px 14px;border-radius:18px;
+ background:#120a06e6;border:2px solid var(--gold);box-shadow:0 0 0 4px #0008,0 18px 40px #000c;transition:opacity .25s,transform .35s cubic-bezier(.2,1.4,.4,1)}
+.result.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.result b{display:block;font:400 clamp(24px,7.4vw,32px)/1.1 "Alfa Slab One",Georgia,serif;color:var(--gold);text-wrap:balance}
+.result span{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:var(--ink);text-wrap:balance}
+.result.lose{border-color:#ff8a8a}.result.lose b{color:#ffb0a0}
+.result.push{border-color:#d8cdb8}.result.push b{color:var(--ink)}
+.banner{position:absolute;left:0;right:0;top:16%;padding:0 10px;text-align:center;font:400 clamp(34px,10vw,64px)/1.05 "Alfa Slab One",Georgia,serif;color:var(--gold);text-shadow:0 4px 0 #6b3d00,0 0 30px #ffcf5a;pointer-events:none;opacity:0;text-wrap:balance}
 .banner.on{animation:ban 2s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes ban{0%{opacity:0;transform:scale(.3) rotate(-8deg)}18%{opacity:1;transform:scale(1.08) rotate(2deg)}30%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
 .rain{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}
 .rain i{position:absolute;top:-60px;width:38px;height:38px;border-radius:50%;border:5px dashed #ffffffcc;box-shadow:0 3px 0 #0006;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(calc(100vh + 120px)) rotate(var(--r))}}
-.mid{text-align:center;padding:2px 4px 8px;text-shadow:0 1px 3px #000;min-height:56px}
+.mid{text-align:center;padding:2px 4px 8px;text-shadow:0 1px 0 #000c;min-height:52px}
 .msg{font:400 clamp(17px,5vw,22px)/1.15 "Alfa Slab One",Georgia,serif;color:var(--gold);text-wrap:balance}
 .sub{font-size:13px;color:var(--mute);margin-top:2px;text-wrap:balance}
 .bar{display:flex;gap:8px;align-items:center}
@@ -121,6 +128,7 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
  </div></div>
   <div class="stage" id="stage">
     <canvas id="cv" aria-label="Game table: tap your dice to keep them"></canvas>
+    <div class="result" id="result" role="status"><b id="rT"></b><span id="rS"></span></div>
     <div class="banner" id="banner"></div>
     <div class="loading" id="loading">Setting up the table…</div>
   </div>
@@ -552,6 +560,8 @@ function render(){
   renderSheet();
 }
 function setMsg(m,s){$('msg').textContent=m;$('sub').textContent=s||''}
+function showResult(kind,t,s){const r=$('result');r.className='result '+kind;$('rT').textContent=t;$('rS').textContent=s;void r.offsetWidth;r.classList.add('on')}
+function hideResult(){$('result').classList.remove('on')}
 function bannerShow(t){const b=$('banner');b.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
 function chipRain(n){const r=$('rain');r.innerHTML=Array.from({length:n},()=>{const c=COLS[Math.floor(Math.random()*4)];
   return `<i style="left:${(Math.random()*96).toFixed(1)}%;background:${c};--r:${Math.round(Math.random()*720-360)}deg;animation-duration:${(1.6+Math.random()*1.4).toFixed(2)}s;animation-delay:${(Math.random()*.8).toFixed(2)}s"></i>`}).join('');
@@ -562,7 +572,7 @@ const valsOf=w=>dice[w].map(d=>d.val);
 async function allToTray(w){for(const d of dice[w]){if(d.where==='table'){toTray(d);await wait(90)}}await animsDone()}
 
 async function start(strength=1){
-  if(busy||phase!=='bet'||S.bet>S.chips)return;busy=true;armed=null;closeSheet();
+  if(busy||phase!=='bet'||S.bet>S.chips)return;busy=true;armed=null;closeSheet();hideResult();
   S.chips-=S.bet;save();chipSnd();
   hideDice('h');hideDice('p');$('hHand').textContent='—';$('pHand').textContent='—';
   phase='rolling';render();setMsg('Rolling…','');focus('p');
@@ -600,17 +610,18 @@ async function stand(){
   const res=cmp(pe,be);S.hands++;
   if(res>0){const m=H[pe.rank][1],win=S.bet*m;S.chips+=S.bet+win;S.wins++;S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);
     dice.p.forEach(d=>ringShow(d,0x7cffb2));
-    setMsg('You win '+fmt(win)+' chips!',(pe.rank===be.rank?pe.name+' vs '+lower(be.name)+', but your dice are higher':pe.name+' beats '+lower(be.name))+(m>1?' · pays '+m+'×':'')+(S.streak>1?' · streak of '+S.streak:'')+'.');
+    showResult('win','You win '+fmt(win)+' chips!',(pe.rank===be.rank?pe.name+' vs '+lower(be.name)+', but your dice are higher':pe.name+' beats '+lower(be.name))+(m>1?' · pays '+m+'×':'')+(S.streak>1?' · streak of '+S.streak:'')+'.');
     if(pe.rank>=4){bannerShow(pe.rank===6?'FIVE OF A KIND!':pe.rank===5?'FOUR OF A KIND!':'STRAIGHT!');burst(ZT);fanfare()}else winSnd();
     if(m>=3||win>=S.best*.25)chipRain(m>=4?46:28);
   }
-  else if(res<0){S.streak=0;dice.h.forEach(d=>ringShow(d,0xff6b6b));loseSnd();setMsg('Dealer wins',(pe.rank===be.rank?be.name+' vs '+lower(pe.name)+', but the dealer’s dice are higher':be.name+' beats '+lower(pe.name))+'.');
+  else if(res<0){S.streak=0;dice.h.forEach(d=>ringShow(d,0xff6b6b));loseSnd();showResult('lose','Dealer wins',(pe.rank===be.rank?be.name+' vs '+lower(pe.name)+', but the dealer’s dice are higher':be.name+' beats '+lower(pe.name))+'.');
     if(be.rank>=5)bannerShow('Dealer: '+(be.rank===6?'FIVE OF A KIND':'FOUR OF A KIND'))}
-  else{S.chips+=S.bet;setMsg('Push','Your bet is returned.')}
+  else{S.chips+=S.bet;showResult('push','Push','Same hand: your bet is returned.')}
+  setMsg('Place your bet and roll again','');
   const bs=tab().bets;if(S.bet>S.chips)S.bet=[...bs].reverse().find(v=>v<=S.chips)||bs[0];
   save();phase='bet';busy=false;render();
 }
-function clearTable(){P=[];B=[];hideDice('p');hideDice('h');$('pHand').textContent='—';$('hHand').textContent='—';focus('all')}
+function clearTable(){hideResult();P=[];B=[];hideDice('p');hideDice('h');$('pHand').textContent='—';$('hHand').textContent='—';focus('all')}
 
 document.addEventListener('click',ev=>{
   if(ev.target.closest('[data-close]')){closeSheet();return}
