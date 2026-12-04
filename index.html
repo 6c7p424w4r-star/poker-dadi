@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Poker di Dadi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#2b170b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Poker Dadi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sala da gioco notturna, calda e tattile
+   IDEA: un tavolo di feltro con bordo in legno, dadi che rotolano; tavoli e dadi da sbloccare
+   PICTURE: il tavolo stesso — dadi della casa in alto, i tuoi in basso
+   COLOUR/TYPE: feltro (cambia col tavolo), legno, oro; Alfa Slab One + Inter
+   LAYOUT: una colonna, tavolo, comandi, poi collezione tavoli e dadi */
+:root{color-scheme:light dark;--felt:#0d5236;--felt2:#0a3f2a;--wood:#4a2915;--gold:#f2c14e;--ink:#f4efe2;--ivory:#fbf6ea;--mute:#d6e2da;
+--d1:#fffdf6;--d2:#e9dfc8;--dsh:#cdbf9f;--dhi:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#2b170b;color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body[data-dice=ossidiana]{--d1:#3a3a40;--d2:#121216;--dsh:#000;--dhi:#5a5a62;--dfc:#f2c14e}
+body[data-dice=smeraldo]{--d1:#4fd08f;--d2:#13784a;--dsh:#0b4d2f;--dhi:#9cf0c4;--dfc:#fff}
+body[data-dice=rubino]{--d1:#ff5a6a;--d2:#9b0f22;--dsh:#5e0814;--dhi:#ffb0b8;--dfc:#fff}
+body[data-dice=cristallo]{--d1:#e8f7ff;--d2:#9fd3f0;--dsh:#6aa9cc;--dhi:#fff;--dfc:#174a6b}
+body[data-dice=oro]{--d1:#ffe08a;--d2:#c58f1c;--dsh:#8a5f0c;--dhi:#fff3c4;--dfc:#3a2306}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:540px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 4px 12px}
+h1{font:400 clamp(26px,7vw,36px)/1.05 "Alfa Slab One",Georgia,serif;margin:0;color:var(--gold)}
+.bank{display:flex;gap:14px;text-align:right}
+.bank b{display:block;font-size:22px;font-weight:800;color:var(--ivory);white-space:nowrap}
+.bank span{font-size:13px;color:#d9c3a5}
+.table{background:radial-gradient(120% 80% at 50% 40%,var(--felt),var(--felt2));border:12px solid var(--wood);border-radius:28px;box-shadow:inset 0 0 40px #0008,0 10px 30px #0009;padding:10px 10px 14px;transition:background .6s}
+.tname{text-align:center;font:400 13px "Alfa Slab One",Georgia,serif;color:#ffffff70;letter-spacing:1px;padding-bottom:4px}
+.side{padding:6px 0}
+.lab{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--mute);padding:0 6px 6px}
+.lab strong{color:var(--ivory);font-size:16px}
+.dice{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,2vw,12px);padding:0 4px}
+.die{aspect-ratio:1;border-radius:18%;background:linear-gradient(145deg,var(--d1),var(--d2));box-shadow:inset -3px -4px 0 var(--dsh),inset 2px 2px 0 var(--dhi),0 5px 8px #0007;display:grid;place-items:center;font:400 clamp(22px,7.5vw,38px)/1 "Alfa Slab One",Georgia,serif;position:relative;transition:transform .2s;padding:0}
+.die.v0{color:#1d1d1d}.die.v1{color:#c2262e}.die.v2{color:#1f6fb8}.die.v3{color:#1d7a43}.die.v4{color:#c2262e}.die.v5{color:#1d1d1d}
+body[data-dice]:not([data-dice=avorio]) .die:not(.blank){color:var(--dfc)}
+.die.blank{color:transparent;background:#ffffff14;box-shadow:inset 0 0 0 2px #ffffff22}
+.die.held{transform:translateY(-8px);box-shadow:inset -3px -4px 0 var(--dsh),0 0 0 3px var(--gold),0 10px 14px #0008}
+.die.held::after{content:"tieni";position:absolute;bottom:-21px;font:700 11px Inter,sans-serif;color:var(--gold)}
+.die.roll{animation:tumble .55s cubic-bezier(.3,1.4,.5,1)}
+.die.win{box-shadow:inset -3px -4px 0 var(--dsh),0 0 0 3px #7CFFB2,0 5px 8px #0007}
+@keyframes tumble{0%{transform:translate(var(--x),-70px) rotate(var(--r)) scale(.7);opacity:.3}70%{transform:translate(0,4px) rotate(8deg)}100%{transform:none}}
+.mid{text-align:center;padding:18px 6px 14px;min-height:76px}
+.msg{font:400 clamp(19px,5.4vw,24px)/1.15 "Alfa Slab One",Georgia,serif;color:var(--gold);text-wrap:balance}
+.sub{font-size:14px;color:var(--mute);margin-top:4px}
+.pdice .die:not(.blank){cursor:pointer}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);background:var(--gold);color:#2b170b;font-weight:800;padding:12px 18px;border-radius:14px;box-shadow:0 8px 24px #000a;transition:transform .4s;z-index:9;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+</style>
+<div class="toast" id="toast" role="status"></div>
+<div class="wrap">
+  <header>
+    <h1>Poker di Dadi</h1>
+    <div class="bank"><div><b id="chips">500</b><span>fiches</span></div><div><b id="best">500</b><span>record</span></div></div>
+  </header>
+
+  <div class="table">
+    <div class="tname" id="tname">OSTERIA</div>
+    <div class="side">
+      <div class="lab"><span>Banco</span><strong id="hHand">—</strong></div>
+      <div class="dice" id="house"></div>
+    </div>
+    <div class="mid"><div class="msg" id="msg">Scegli la puntata e lancia</div><div class="sub" id="sub">Due lanci a testa: dopo il primo tocca i dadi da tenere.</div></div>
+    <div class="side">
+      <div class="dice pdice" id="player"></div>
+      <div class="lab" style="padding-top:26px"><span>Tu</span><strong id="pHand">—</strong></div>
+    </div>
+  </div>
+
+<style>
+.ctrl{padding:16px 2px 0;display:grid;gap:12px}
+.bets{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{width:58px;height:58px;border-radius:50%;font-weight:800;font-size:14px;color:#fff;border:4px dashed #ffffffaa;box-shadow:0 3px 0 #0006;background:var(--c);white-space:nowrap;padding:0}
+.chip[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:3px}
+.chip:disabled{opacity:.35;cursor:default}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{min-height:56px;border-radius:14px;font-weight:800;font-size:18px;background:var(--gold);color:#2b170b;box-shadow:0 4px 0 #a8791d}
+.btn.alt{background:#efe6d2;box-shadow:0 4px 0 #a99b7c}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a8791d}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.wide{grid-column:1/-1}
+h2{font:400 20px/1.1 "Alfa Slab One",Georgia,serif;color:var(--gold);margin:14px 4px 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{text-align:left;border-radius:14px;padding:10px;background:#ffffff0d;color:var(--ink);display:flex;gap:10px;align-items:center;min-height:64px;border:2px solid transparent}
+.card[aria-pressed=true]{border-color:var(--gold);background:#f2c14e1c}
+.card:disabled{cursor:default}
+.card b{display:block;font-size:15px}
+.card small{display:block;font-size:13px;color:#d9c3a5;line-height:1.3}
+.sw{flex:none;width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font:400 17px "Alfa Slab One",Georgia,serif;box-shadow:inset -2px -3px 0 #0005}
+.card:disabled .sw{filter:grayscale(1) brightness(.5)}
+.lock{opacity:.75}
+details{background:#ffffff0c;border-radius:14px;padding:10px 14px;font-size:14px;color:#e8dcc6;margin-top:6px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+td{padding:5px 0;border-bottom:1px solid #ffffff18}td:last-child{text-align:right;white-space:nowrap;color:var(--gold);font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#d9c3a5;padding:4px}
+.stats b{color:var(--ivory)}
+.reset{background:none;color:#d9c3a5;text-decoration:underline;font-size:14px;min-height:44px}
+</style>
+  <div class="ctrl">
+    <div class="bets" id="bets"></div>
+    <div class="acts" id="acts"></div>
+
+    <button class="card" id="shake" aria-pressed="false"><span class="sw" style="background:#f2c14e;color:#2b170b">≋</span><span><b>Scuoti per lanciare</b><small id="shakeTxt">Tocca per attivare il sensore di movimento</small></span></button>
+
+    <h2>Tavoli</h2>
+    <div class="grid" id="tables"></div>
+    <h2>Dadi</h2>
+    <div class="grid" id="dstyles"></div>
+    <div class="stats" id="stats"></div>
+
+    <details>
+      <summary>Regole e pagamenti</summary>
+      <p>Facce: 9, 10, J, Q, K, A. Lanci tutti e 5 i dadi, tieni quelli che vuoi e rilanci gli altri una volta. Poi gioca il banco. Vince la combinazione più alta; a parità contano i valori (A il più alto). Pareggio: puntata restituita. La scala batte il full, perché con i dadi è più rara.</p>
+      <p>I tavoli si sbloccano col record di fiches; i dadi con le imprese indicate sotto ciascuno.</p>
+      <table id="pay"></table>
+    </details>
+    <button class="reset" id="reset">Ricomincia da zero (perdi anche gli sblocchi)</button>
+  </div>
+</div>
+
+<script>
+{
+const F=['9','10','J','Q','K','A'];
+const H=[['Coppia',1],['Doppia coppia',1],['Tris',1],['Full',2],['Scala',3],['Poker',4],['Repoker',8]];
+const T=[
+ {id:'osteria',n:'Osteria',need:0,bets:[10,25,50,100],felt:['#0d5236','#0a3f2a'],wood:'#4a2915'},
+ {id:'riviera',n:'Riviera',need:1000,bets:[50,100,250,500],felt:['#14508f','#0b2e57'],wood:'#5a3a22'},
+ {id:'grancasino',n:'Gran Casinò',need:5000,bets:[250,500,1000,2500],felt:['#7a1628','#470b16'],wood:'#2c1a10'},
+ {id:'imperiale',n:'Sala Imperiale',need:25000,bets:[1000,2500,5000,10000],felt:['#3b2a5c','#1c1230'],wood:'#8a6a2a'}];
+const D=[
+ {id:'avorio',n:'Avorio',how:'Disponibile da subito',ok:s=>true,sw:['#fffdf6','#e9dfc8','#c2262e']},
+ {id:'ossidiana',n:'Ossidiana',how:'Record di 1.000 fiches',ok:s=>s.best>=1000,sw:['#3a3a40','#121216','#f2c14e']},
+ {id:'smeraldo',n:'Smeraldo',how:'Vinci 10 mani',ok:s=>s.wins>=10,sw:['#4fd08f','#13784a','#fff']},
+ {id:'rubino',n:'Rubino',how:'Fai un Poker o un Repoker',ok:s=>s.poker,sw:['#ff5a6a','#9b0f22','#fff']},
+ {id:'cristallo',n:'Cristallo',how:'Vinci 5 mani di fila',ok:s=>s.maxStreak>=5,sw:['#e8f7ff','#9fd3f0','#174a6b']},
+ {id:'oro',n:'Oro',how:'Record di 10.000 fiches',ok:s=>s.best>=10000,sw:['#ffe08a','#c58f1c','#3a2306']}];
+const COLS=['#2b6cb0','#2f855a','#c53030','#1a1a1a'];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('pdadi_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pdadi_'+k,JSON.stringify(v))}catch(e){}}};
+const fmt=n=>n.toLocaleString('it-IT');
+let S=Object.assign({chips:500,best:500,bet:25,table:'osteria',dice:'avorio',wins:0,hands:0,streak:0,maxStreak:0,poker:false,seenT:['osteria'],seenD:['avorio']},store.get('state',{}));
+let P=[],B=[],held=[false,false,false,false,false],phase='bet',busy=false;
+const r6=()=>Math.floor(Math.random()*6);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const tab=()=>T.find(t=>t.id===S.table)||T[0];
+
+function evalHand(d){
+  const c=[0,0,0,0,0,0];d.forEach(v=>c[v]++);
+  const g=c.map((n,v)=>[n,v]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
+  const rank={'5':6,'41':5,'32':3,'311':2,'221':1,'2111':0,'11111':4}[g.map(x=>x[0]).join('')];
+  return{rank,key:[rank,...g.map(x=>x[1])],name:H[rank][0],groups:g};
+}
+function cmp(a,b){for(let i=0;i<a.key.length;i++){if(a.key[i]!==b.key[i])return a.key[i]-b.key[i]}return 0}
+
+function drawDice(el,d,opts={}){
+  el.innerHTML=[0,1,2,3,4].map(i=>{
+    const v=d[i];
+    if(v==null)return '<button class="die blank" disabled aria-label="dado vuoto"></button>';
+    const cls=['die','v'+v];
+    if(opts.held&&opts.held[i])cls.push('held');
+    if(opts.roll&&opts.roll.includes(i))cls.push('roll');
+    if(opts.win)cls.push('win');
+    const x=(Math.random()*60-30).toFixed(0)+'px',r=(Math.random()*720-360).toFixed(0)+'deg';
+    return `<button class="${cls.join(' ')}" data-i="${i}" style="--x:${x};--r:${r}" aria-label="dado ${F[v]}${opts.held&&opts.held[i]?', tenuto':''}">${F[v]}</button>`;
+  }).join('');
+}
+async function rollInto(arr,el,idx,opts){
+  for(let k=0;k<5;k++){idx.forEach(i=>arr[i]=r6());drawDice(el,arr,{...opts,roll:k===0?idx:[]});await wait(70)}
+  idx.forEach(i=>arr[i]=r6());drawDice(el,arr,opts);
+  if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
+  await wait(250);
+}
+
+let toastQ=[],toasting=false;
+async function toast(m){toastQ.push(m);if(toasting)return;toasting=true;
+  while(toastQ.length){const el=$('toast');el.textContent=toastQ.shift();el.classList.add('on');await wait(2400);el.classList.remove('on');await wait(450)}
+  toasting=false}
+function checkUnlocks(){
+  T.forEach(t=>{if(S.best>=t.need&&!S.seenT.includes(t.id)){S.seenT.push(t.id);toast('Nuovo tavolo sbloccato: '+t.n)}});
+  D.forEach(d=>{if(d.ok(S)&&!S.seenD.includes(d.id)){S.seenD.push(d.id);toast('Nuovi dadi sbloccati: '+d.n)}});
+}
+function save(){if(S.chips>S.best)S.best=S.chips;checkUnlocks();store.set('state',S)}
+
+function applyLook(){
+  const t=tab(),r=document.documentElement.style;
+  r.setProperty('--felt',t.felt[0]);r.setProperty('--felt2',t.felt[1]);r.setProperty('--wood',t.wood);
+  document.body.dataset.dice=S.dice;$('tname').textContent=t.n.toUpperCase();
+}
+function render(){
+  applyLook();
+  const t=tab();
+  if(!t.bets.includes(S.bet))S.bet=t.bets[0];
+  $('chips').textContent=fmt(S.chips);$('best').textContent=fmt(S.best);
+  $('bets').innerHTML=t.bets.map((v,i)=>`<button class="chip" style="--c:${COLS[i]}" data-b="${v}" aria-pressed="${v===S.bet}" ${phase!=='bet'||v>S.chips?'disabled':''}>${v>=1000?v/1000+'k':v}</button>`).join('');
+  let a='';
+  if(phase==='bet'&&S.chips<10)a='<button class="btn wide" id="refill">Ricarica 500 fiches</button>';
+  else if(phase==='bet'&&S.chips<t.bets[0])a=`<button class="btn wide" id="down">Fiches insufficienti: torna all'Osteria</button>`;
+  else if(phase==='bet')a=`<button class="btn wide" id="roll" ${busy?'disabled':''}>Lancia · ${fmt(S.bet)} fiches</button>`;
+  else if(phase==='hold')a=`<button class="btn alt" id="stand" ${busy?'disabled':''}>Stai</button><button class="btn" id="reroll" ${busy?'disabled':''}>Rilancia</button>`;
+  else a='<button class="btn wide" disabled>Gioca il banco…</button>';
+  $('acts').innerHTML=a;
+  const lockT=phase!=='bet';
+  $('tables').innerHTML=T.map(x=>{const open=S.best>=x.need;
+    return `<button class="card" data-t="${x.id}" aria-pressed="${x.id===S.table}" ${!open||lockT?'disabled':''}><span class="sw" style="background:linear-gradient(145deg,${x.felt[0]},${x.felt[1]});border:3px solid ${x.wood}"></span><span class="${open?'':'lock'}"><b>${x.n}</b><small>${open?'Puntate '+fmt(x.bets[0])+'–'+fmt(x.bets[3]):'Record di '+fmt(x.need)+' fiches'}</small></span></button>`}).join('');
+  $('dstyles').innerHTML=D.map(x=>{const open=x.ok(S);
+    return `<button class="card" data-d="${x.id}" aria-pressed="${x.id===S.dice}" ${open?'':'disabled'}><span class="sw" style="background:linear-gradient(145deg,${x.sw[0]},${x.sw[1]});color:${x.sw[2]}">A</span><span class="${open?'':'lock'}"><b>${x.n}</b><small>${open?'Sbloccati':x.how}</small></span></button>`}).join('');
+  $('stats').innerHTML=`<span>Mani giocate <b>${S.hands}</b></span><span>Vinte <b>${S.wins}</b></span><span>Serie migliore <b>${S.maxStreak}</b></span>`;
+  $('pay').innerHTML=H.slice().reverse().map(([n,m])=>`<tr><td>${n}</td><td>vinci ${m}× la puntata</td></tr>`).join('');
+}
+function setMsg(m,s){$('msg').textContent=m;$('sub').textContent=s||''}
+
+async function start(){
+  if(busy||S.bet>S.chips)return;busy=true;
+  S.chips-=S.bet;save();
+  P=[null,null,null,null,null];B=[null,null,null,null,null];held=[false,false,false,false,false];
+  $('hHand').textContent='—';$('pHand').textContent='—';
+  drawDice($('house'),B);phase='rolling';render();setMsg('Lancio…');
+  await rollInto(P,$('player'),[0,1,2,3,4],{held});
+  const e=evalHand(P);$('pHand').textContent=e.name;
+  phase='hold';busy=false;render();
+  setMsg(e.name+'!','Tocca i dadi da tenere, poi rilancia gli altri — o stai.');
+}
+async function reroll(){
+  if(busy)return;const idx=[0,1,2,3,4].filter(i=>!held[i]);
+  if(!idx.length)return stand();
+  busy=true;render();setMsg('Secondo lancio…');
+  await rollInto(P,$('player'),idx,{held});
+  held=[false,false,false,false,false];drawDice($('player'),P);
+  $('pHand').textContent=evalHand(P).name;busy=false;stand();
+}
+async function stand(){
+  busy=true;phase='house';held=[false,false,false,false,false];drawDice($('player'),P);render();
+  const pe=evalHand(P);setMsg('Tocca al banco','Tu hai '+pe.name.toLowerCase()+'.');
+  await wait(400);
+  await rollInto(B,$('house'),[0,1,2,3,4],{});
+  let be=evalHand(B);$('hHand').textContent=be.name;
+  if(cmp(be,pe)<=0&&be.rank<3){
+    await wait(500);
+    const keep=new Set(be.groups.filter(g=>g[0]>=2).map(g=>g[1]));
+    const hk=B.map(v=>keep.has(v));
+    drawDice($('house'),B,{held:hk});setMsg('Il banco rilancia…');await wait(600);
+    await rollInto(B,$('house'),[0,1,2,3,4].filter(i=>!hk[i]),{held:hk});
+    drawDice($('house'),B);be=evalHand(B);$('hHand').textContent=be.name;
+  }
+  await wait(300);
+  const res=cmp(pe,be);S.hands++;
+  if(pe.rank>=5)S.poker=true;
+  if(res>0){const m=H[pe.rank][1],win=S.bet*m;S.chips+=S.bet+win;S.wins++;S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);
+    drawDice($('player'),P,{win:true});setMsg('Hai vinto '+fmt(win)+' fiches!',pe.name+' batte '+be.name.toLowerCase()+(m>1?' · paga '+m+'×':'')+(S.streak>1?' · serie di '+S.streak:'')+'.')}
+  else if(res<0){S.streak=0;drawDice($('house'),B,{win:true});setMsg('Vince il banco',be.name+' batte '+pe.name.toLowerCase()+'.')}
+  else{S.chips+=S.bet;setMsg('Pareggio','Puntata restituita.')}
+  const bs=tab().bets;if(S.bet>S.chips)S.bet=[...bs].reverse().find(v=>v<=S.chips)||bs[0];
+  save();phase='bet';busy=false;render();
+}
+function clearTable(){P=[];B=[];drawDice($('player'),[]);drawDice($('house'),[]);$('pHand').textContent='—';$('hHand').textContent='—'}
+
+let resetArmed=false;
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('button');if(!t)return;
+  if(t.id!=='reset'&&resetArmed){resetArmed=false;$('reset').textContent='Ricomincia da zero (perdi anche gli sblocchi)'}
+  if(t.dataset.b&&phase==='bet'){S.bet=+t.dataset.b;save();render();setMsg('Puntata: '+fmt(S.bet)+' fiches','Premi Lancia.');return}
+  if(t.dataset.t&&phase==='bet'){S.table=t.dataset.t;S.bet=tab().bets[0];save();clearTable();render();setMsg('Benvenuto: '+tab().n,'Puntate da '+fmt(tab().bets[0])+' a '+fmt(tab().bets[3])+' fiches.');window.scrollTo({top:0,behavior:'smooth'});return}
+  if(t.dataset.d){S.dice=t.dataset.d;save();render();return}
+  if(t.id==='roll')start();
+  else if(t.id==='reroll')reroll();
+  else if(t.id==='stand')stand();
+  else if(t.id==='refill'){S.chips=500;S.table='osteria';S.bet=25;save();render();setMsg('Fiches ricaricate','Buona fortuna!')}
+  else if(t.id==='down'){S.table='osteria';S.bet=[100,50,25,10].find(v=>v<=S.chips)||10;save();clearTable();render();setMsg('Di nuovo in Osteria','Rifatti e torna su.')}
+  else if(t.id==='reset'){
+    if(!resetArmed){resetArmed=true;t.textContent='Tocca ancora per confermare';return}
+    resetArmed=false;S={chips:500,best:500,bet:25,table:'osteria',dice:'avorio',wins:0,hands:0,streak:0,maxStreak:0,poker:false,seenT:['osteria'],seenD:['avorio']};
+    phase='bet';save();clearTable();render();t.textContent='Ricomincia da zero (perdi anche gli sblocchi)';setMsg('Scegli la puntata e lancia','Due lanci a testa: dopo il primo tocca i dadi da tenere.')}
+  else if(t.classList.contains('die')&&phase==='hold'&&!busy&&t.closest('#player')){const i=+t.dataset.i;held[i]=!held[i];drawDice($('player'),P,{held})}
+});
+document.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){if(document.activeElement&&document.activeElement.tagName==='BUTTON')return;if(phase==='bet')start();else if(phase==='hold')reroll();e.preventDefault()}});
+
+clearTable();checkUnlocks();store.set('state',S);render();
+
+// --- Scuoti per lanciare ---
+let shakeOn=false,last=null,lastShake=0;
+function onMotion(e){
+  const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+  if(last){const d=Math.abs(a.x-last.x)+Math.abs(a.y-last.y)+Math.abs(a.z-last.z);const now=Date.now();
+    if(d>28&&now-lastShake>1200&&!busy){lastShake=now;
+      if(phase==='bet'&&S.chips>=tab().bets[0]&&S.bet<=S.chips)start();else if(phase==='hold')reroll();}}
+  last={x:a.x,y:a.y,z:a.z};
+}
+function shakeUI(msg){const b=$('shake');b.setAttribute('aria-pressed',shakeOn);$('shakeTxt').textContent=msg||(shakeOn?'Attivo: scuoti per lanciare e rilanciare':'Tocca per attivare il sensore di movimento')}
+async function enableShake(){
+  try{
+    if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
+      const r=await DeviceMotionEvent.requestPermission();if(r!=='granted'){shakeUI('Permesso negato: riprova o usa i pulsanti');return false}
+    }else if(typeof DeviceMotionEvent==='undefined'){shakeUI('Questo dispositivo non ha il sensore di movimento');return false}
+    window.addEventListener('devicemotion',onMotion);shakeOn=true;S.shake=true;store.set('state',S);shakeUI();return true;
+  }catch(e){shakeUI('Sensore non disponibile qui');return false}
+}
+$('shake').addEventListener('click',()=>{if(shakeOn){window.removeEventListener('devicemotion',onMotion);shakeOn=false;S.shake=false;store.set('state',S);shakeUI()}else enableShake()});
+// iOS chiede il permesso a ogni avvio: se era attivo, lo richiede al primo tocco
+if(S.shake){shakeUI('Tocca un punto qualsiasi per riattivarlo');document.addEventListener('click',function once(ev){document.removeEventListener('click',once,true);if(!shakeOn&&ev.target.closest('#shake')==null)enableShake()},true)}
+
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
