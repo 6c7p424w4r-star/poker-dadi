@@ -301,10 +301,10 @@ const MAXANI=renderer.capabilities.getMaxAnisotropy();
 // aspetta che le barre abbiano l'altezza definitiva prima di misurare lo spazio del tavolo
 try{await Promise.race([document.fonts.ready,wait(1500)])}catch(e){}
 await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-const W=6.2,DS=.78,HALF=DS/2,LG=1.05,IW=.14;
+const W=6.2,DS=.78,HALF=DS/2,LG=1.05,IW=.14,LGH=.72,HS=.74;// LGH/HS: vaschetta e dadi del banco più piccoli
 // profondità del tavolo scelta per riempire lo spazio disponibile (app solo in verticale)
 const D=(()=>{const st=document.getElementById('stage'),w=st.clientWidth||393,h=st.clientHeight||540,outW=W+2*.42+.24;
-  return Math.max(5.2,Math.min(9.4,outW*h/w-2*(IW+LG+.42)-.24))})();// LG: profondità della vaschetta, IW: spessore sponda interna
+  return Math.max(5.2,Math.min(9.4,outW*h/w-(2*IW+LG+LGH+2*.42)-.24))})();// LG: profondità della vaschetta, IW: spessore sponda interna
 function canvasTex(c,rep){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MAXANI;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t}
 function feltCanvas(room,name){
   const c=document.createElement('canvas');c.width=512;c.height=768;const g=c.getContext('2d');
@@ -326,20 +326,21 @@ const woodMat=new THREE.MeshStandardMaterial({roughness:.55,metalness:0});
 const trimMat=new THREE.MeshStandardMaterial({roughness:.3,metalness:0});
 const baseMat=new THREE.MeshStandardMaterial({roughness:.7,color:0x140a05});
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,D),feltMat);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
-const RH=.62,RT=.42,ZT=D/2+IW+LG/2;// ZT: centro delle vaschette
-const OUT=D/2+IW+LG;// bordo esterno delle vaschette
+const RH=.62,RT=.42,ZTP=D/2+IW+LG/2,ZTH=D/2+IW+LGH/2,ZT=ZTP;// centri delle vaschette (tu / banco)
+const OUTP=D/2+IW+LG,OUTH=D/2+IW+LGH,CZ=(OUTP-OUTH)/2;// bordi esterni e centro del tavolo
 const trayMat=new THREE.MeshStandardMaterial({roughness:1,color:0x222222});
 function box(sx,sy,sz,x,y,z,mat,shadow=true){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat);m.position.set(x,y,z);m.castShadow=shadow;m.receiveShadow=true;scene.add(m);return m}
 // sponde laterali lunghe (coprono anche le vaschette) e sponde di testa
-[-1,1].forEach(sx=>{box(RT,RH,OUT*2+RT*2,sx*(W/2+RT/2),RH/2-.04,0,woodMat);box(RT+.02,.06,OUT*2+RT*2+.02,sx*(W/2+RT/2),RH-.02,0,trimMat,false)});
-[-1,1].forEach(sz=>{box(W,RH,RT,0,RH/2-.04,sz*(OUT+RT/2),woodMat);box(W+.02,.06,RT+.02,0,RH-.02,sz*(OUT+RT/2),trimMat,false);
+[-1,1].forEach(sx=>{box(RT,RH,OUTP+OUTH+RT*2,sx*(W/2+RT/2),RH/2-.04,CZ,woodMat);box(RT+.02,.06,OUTP+OUTH+RT*2+.02,sx*(W/2+RT/2),RH-.02,CZ,trimMat,false)});
+[-1,1].forEach(sz=>{const lg=sz>0?LG:LGH,zt=sz>0?ZTP:ZTH,out=sz>0?OUTP:OUTH,dh=sz>0?.4:.3;
+  box(W,RH,RT,0,RH/2-.04,sz*(out+RT/2),woodMat);box(W+.02,.06,RT+.02,0,RH-.02,sz*(out+RT/2),trimMat,false);
   // sponda interna tra tavolo e vaschetta
   box(W,.5,IW,0,.21,sz*(D/2+IW/2),woodMat);box(W+.01,.05,IW+.03,0,.47,sz*(D/2+IW/2),trimMat,false);
   // fondo della vaschetta
-  const t=new THREE.Mesh(new THREE.PlaneGeometry(W,LG),trayMat);t.rotation.x=-Math.PI/2;t.position.set(0,.004,sz*ZT);t.receiveShadow=true;scene.add(t);
+  const t=new THREE.Mesh(new THREE.PlaneGeometry(W,lg),trayMat);t.rotation.x=-Math.PI/2;t.position.set(0,.004,sz*zt);t.receiveShadow=true;scene.add(t);
   // divisori: cinque scomparti, uno per dado
-  for(let k=1;k<5;k++){const x=-W/2+k*W/5;box(.09,.4,LG,x,.2,sz*ZT,woodMat);box(.11,.04,LG+.01,x,.41,sz*ZT,trimMat,false)}});
-const base=new THREE.Mesh(new THREE.BoxGeometry(W+RT*2+.5,.5,OUT*2+RT*2+.5),baseMat);base.position.y=-.29;base.receiveShadow=true;scene.add(base);
+  for(let k=1;k<5;k++){const x=-W/2+k*W/5;box(.09,dh,lg,x,dh/2,sz*zt,woodMat);box(.11,.04,lg+.01,x,dh+.01,sz*zt,trimMat,false)}});
+const base=new THREE.Mesh(new THREE.BoxGeometry(W+RT*2+.5,.5,OUTP+OUTH+RT*2+.5),baseMat);base.position.set(0,-.29,CZ);base.receiveShadow=true;scene.add(base);
 
 /* fisica */
 const world=new CANNON.World({gravity:new CANNON.Vec3(0,-32,0)});
@@ -377,6 +378,7 @@ const dice={p:[],h:[]};
 for(const w of ['p','h'])for(let i=0;i<5;i++){
   const mesh=new THREE.Mesh(dieGeo,matsFor(curSet()));mesh.castShadow=true;mesh.receiveShadow=true;mesh.visible=false;mesh.userData={w,i};scene.add(mesh);
   const ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:0xf2c14e,transparent:true,opacity:.95,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring);
+  if(w==='h'){mesh.scale.setScalar(HS);ring.scale.setScalar(HS)}
   const body=new CANNON.Body({mass:1,material:mDie,shape:new CANNON.Box(new CANNON.Vec3(HALF,HALF,HALF)),allowSleep:true,sleepSpeedLimit:.12,sleepTimeLimit:.35,linearDamping:.08,angularDamping:.12});
   const d={w,i,mesh,ring,body,inWorld:false,where:'off',anim:null,val:0,lastSnd:0};
   body.addEventListener('collide',e=>{const now=performance.now();if(now-d.lastSnd<45)return;let v=0;try{v=Math.abs(e.contact.getImpactVelocityAlongNormal())}catch(_){}
@@ -398,7 +400,7 @@ const SLOTUP=[[0,1,0],[0,1,0],[0,0,-1],[0,0,1],[0,1,0],[0,1,0]].map(a=>new THREE
 const UPRIGHT=SLOTN.map((n,k)=>{const u=SLOTUP[k],r=new THREE.Vector3().crossVectors(n,u);
   const Ml=new THREE.Matrix4().makeBasis(n,u,r),Mt=new THREE.Matrix4().makeBasis(new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,-1),new THREE.Vector3(-1,0,0));
   return new THREE.Quaternion().setFromRotationMatrix(Mt.multiply(Ml.transpose()))});
-const slotPos=(w,i)=>new THREE.Vector3((i-2)*W/5,HALF+.005,(w==='p'?1:-1)*ZT);
+const slotPos=(w,i)=>w==='p'?new THREE.Vector3((i-2)*W/5,HALF+.005,ZTP):new THREE.Vector3((i-2)*W/5,HALF*HS+.005,-ZTH);
 let animCount=0;
 function tween(d,p1,q1,dur=420,arc=.9){if(d.anim){const o=d.anim;d.anim=null;animCount--;o.res()}
   return new Promise(res=>{animCount++;d.anim={p0:d.mesh.position.clone(),q0:d.mesh.quaternion.clone(),p1,q1,t0:performance.now(),dur,arc,res}})}
@@ -465,7 +467,7 @@ function focus(where){if(where==='p'){camGoal.z=.25;camGoal.k=.975}else if(where
 const ELEV=Math.PI/2;
 function fitCamera(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
   const tv=Math.tan(camera.fov*Math.PI/360),th=tv*camera.aspect;
-  baseDist=Math.max((W/2+RT+.12)/th,(OUT+RT+.12)/tv)+RH}
+  baseDist=Math.max((W/2+RT+.12)/th,((OUTP+OUTH)/2+RT+.12)/tv)+RH}
 new ResizeObserver(fitCamera).observe(stage);fitCamera();
 
 /* tocco sui dadi */
@@ -488,7 +490,7 @@ function loop(now){
     else if(d.where==='table'){d.mesh.position.set(d.body.position.x,d.body.position.y,d.body.position.z);d.mesh.quaternion.set(d.body.quaternion.x,d.body.quaternion.y,d.body.quaternion.z,d.body.quaternion.w)}
     if(d.ring.visible){d.ring.position.set(d.mesh.position.x,.012,d.mesh.position.z);d.ring.material.opacity=.75+.25*Math.sin(now/180)}}
   const f=1-Math.exp(-dt*2.6);camNow.z+=(camGoal.z-camNow.z)*f;camNow.k+=(camGoal.k-camNow.k)*f;
-  const dist=baseDist*camNow.k;target.set(0,0,camNow.z);camera.position.set(0,dist,camNow.z);camera.lookAt(target);
+  const dist=baseDist*camNow.k;target.set(0,0,camNow.z+CZ);camera.position.set(0,dist,camNow.z+CZ);camera.lookAt(target);
   if(pLife>0){pLife-=dt;for(let i=0;i<PN;i++){pVel[i*3+1]-=18*dt;pPos[i*3]+=pVel[i*3]*dt;pPos[i*3+1]+=pVel[i*3+1]*dt;pPos[i*3+2]+=pVel[i*3+2]*dt}pGeo.attributes.position.needsUpdate=true;pMat.opacity=Math.min(1,pLife)}else pMat.opacity=0;
   renderer.render(scene,camera);
   requestAnimationFrame(loop);
@@ -536,13 +538,13 @@ const SHEETS={
       return `<button class="card${armed===x.id?' armed':''}" data-s="${x.id}" aria-pressed="${on}" ${(lock&&!on)||(!own&&!can)?'disabled':''}><img alt="" src="${thumb(x)}"><span><b>${x.n}</b><small class="${own?'':'price'}">${st}</small></span></button>`}).join('')+'</div>'}},
   info:{t:'Stats and rules',html(){
     return `<div class="stats"><div><b>${S.hands}</b><span>hands</span></div><div><b>${S.wins}</b><span>won</span></div><div><b>${S.maxStreak}</b><span>best streak</span></div></div>
-    <p class="rules">Faces: 9, 10, J, Q, K, A (pips 1 to 6 on the pip dice). Roll all five dice, tap the ones to keep (they go to the tray in front of you; tap again to put them back) and reroll the rest once. Then the dealer rolls on the same table. Higher hand wins; on equal hands the higher dice win. A tie returns your bet. A straight beats a full house, because with dice it is rarer.</p>
+    <p class="rules">Faces: 9, 10, J, Q, K, A (pips 1 to 6 on the pip dice). Roll all five dice, tap the ones to keep (they go to the tray in front of you; tap again to put them back) and reroll the rest once. Then the dealer rolls straight into its own tray. Higher hand wins; on equal hands the higher dice win. A tie returns your bet. A straight beats a full house, because with dice it is rarer.</p>
     <table>`+H.slice().reverse().map(([n,m])=>`<tr><td>${n}</td><td>pays ${m}× your bet</td></tr>`).join('')+'</table>'}},
   settings:{t:'Settings',html(){
     return `<div class="set">
       <button class="card" id="snd" aria-pressed="${!S.mute}"><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800">${S.mute?'×':'♪'}</span><span><b>Sound</b><small>${S.mute?'Off — tap to turn on':'On — tap to turn off'}</small></span></button>
       <button class="card" id="shake" aria-pressed="${shakeOn}"><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800;font-size:20px">≋</span><span><b>Shake to roll</b><small>${shakeMsg||(shakeOn?'On: the harder you shake, the harder you throw':'Tap to turn on the motion sensor')}</small></span></button>
-      <p class="note" style="text-align:center;margin-top:6px">Version 11</p>
+      <p class="note" style="text-align:center;margin-top:6px">Version 12</p>
       <button class="danger" id="reset">${resetArmed?'Tap again to confirm':'Start over (you also lose rooms and dice)'}</button></div>`}}
 };
 function openSheet(k){sheetNow=k;armed=null;resetArmed=false;$('sheet').hidden=false;renderSheet();setTimeout(()=>{const x=document.querySelector('#sheet .x');if(x)x.focus()},50)}
@@ -575,6 +577,15 @@ function chipRain(n){const r=$('rain');r.innerHTML=Array.from({length:n},()=>{co
 function updateHoldHint(){if(phase!=='hold')return;const n=dice.p.filter(d=>d.where==='tray').length;
   $('sub').textContent=n===0?'Tap the dice to keep: they go to the tray in front of you.':n===5?'Keeping all five: tap Stand.':'In your tray: '+n+(n===1?' die':' dice')+'. Tap one to put it back in play.'}
 const valsOf=w=>dice[w].map(d=>d.val);
+// il banco tira "dietro le quinte": i dadi cadono girando direttamente nel suo scomparto
+async function dealerToss(idx){
+  for(const i of idx){const d=dice.h[i];d.val=Math.floor(Math.random()*6);
+    const at=d.where==='tray'?d.mesh.position.clone():slotPos('h',i);
+    d.where='tray';d.mesh.visible=true;d.mesh.position.copy(at).add(new THREE.Vector3(0,1.8,0));
+    d.mesh.quaternion.setFromEuler(new THREE.Euler(Math.random()*6.3,Math.random()*6.3,Math.random()*6.3));
+    tween(d,at,UPRIGHT[SLOTVAL.indexOf(d.val)],560,.3).then(()=>clack(.32,true));await wait(110)}
+  await animsDone();await wait(200);await layoutTray('h');
+}
 async function allToTray(w){for(const d of dice[w]){if(d.where==='table'){toTray(d);await wait(90)}}await animsDone()}
 
 async function start(strength=1){
@@ -600,19 +611,19 @@ async function stand(){
   P=valsOf('p');const pe=evalHand(P);$('pHand').textContent=pe.name;
   setMsg("Dealer's turn",'You have '+lower(pe.name)+'.');
   await allToTray('p');
-  await wait(300);focus('h');await wait(300);
-  await throwDice('h',[0,1,2,3,4]);B=valsOf('h');
+  await wait(300);focus('h');await wait(200);
+  await dealerToss([0,1,2,3,4]);B=valsOf('h');
   let be=evalHand(B);$('hHand').textContent=be.name;
   if(cmp(be,pe)<=0&&be.rank<3){
     await wait(450);
     const keep=new Set(be.groups.filter(g=>g[0]>=2).map(g=>g[1]));
-    setMsg('Dealer rerolls…','Keeps '+[...keep].map(v=>F[v]).join(' and ')+' in the tray.');
-    for(const d of dice.h){if(keep.has(d.val)){toTray(d);await wait(90)}}await animsDone();await wait(350);
-    const idx=[0,1,2,3,4].filter(i=>dice.h[i].where==='table');
-    await throwDice('h',idx);B=valsOf('h');
+    setMsg('Dealer rerolls…','Keeps '+[...keep].map(v=>F[v]).join(' and ')+'.');
+    const idx=[0,1,2,3,4].filter(i=>!keep.has(dice.h[i].val));
+    dice.h.forEach((d,i)=>{if(!idx.includes(i))ringShow(d,0xf2c14e)});await wait(800);
+    await dealerToss(idx);dice.h.forEach(d=>ringShow(d,null));B=valsOf('h');
     be=evalHand(B);$('hHand').textContent=be.name;
   }
-  await wait(250);await allToTray('h');focus('all');
+  await wait(250);focus('all');
   const res=cmp(pe,be);S.hands++;
   if(res>0){const m=H[pe.rank][1],win=S.bet*m;S.chips+=S.bet+win;S.wins++;S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);
     dice.p.forEach(d=>ringShow(d,0x7cffb2));
