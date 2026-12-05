@@ -93,6 +93,21 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
 .ic:active{transform:translateY(3px);box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 #000a,0 1px 2px #0006}
 .ic svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ic:active{background:#f2c14e33}
+.rr{position:absolute;display:none;place-items:center;padding:0;border-radius:20%;z-index:2;border:1px solid #0000008c;
+ background:var(--noise),var(--grain),linear-gradient(150deg,#ffffff38,#ffffff00 45%,#00000059),var(--woodc,#6b3d1f);background-size:180px 180px,400px 200px,100% 100%,auto;
+ box-shadow:inset 0 1px 0 #ffffff40,inset 0 -3px 5px #0006,0 3px 0 #000a,0 5px 9px #000b;transition:transform .08s,box-shadow .25s,filter .25s}
+.rr span{font:400 clamp(13px,4vw,17px)/1 "Alfa Slab One",Georgia,serif;color:#2a1608;text-shadow:0 1px 0 #ffffff59,0 -1px 0 #00000080;transition:color .25s,text-shadow .25s}
+.rr:not(:disabled){box-shadow:0 0 0 2px #ffd76a,0 0 16px 4px #ffcf4aa6,inset 0 1px 0 #ffffff59,inset 0 -3px 5px #0005,0 3px 0 #000a}
+.rr:not(:disabled) span{color:#ffe7a0;text-shadow:0 0 6px #ffcf4a,0 1px 0 #000a}
+.rr:not(:disabled):active{transform:translateY(3px)}
+.rr:disabled{filter:brightness(.55) saturate(.7)}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:22px;margin-bottom:4px}
+.drow .dots{margin:0;height:22px}
+.hres{font-size:13px;font-weight:800;color:#f6e6bd;text-shadow:0 1px 0 #000c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dres{position:absolute;z-index:2;display:none;transform:translate(-50%,-50%);font-size:12px;color:#2a1608;text-shadow:0 1px 0 #ffffff66;pointer-events:none;max-width:30%;text-align:center}
+.dots{display:flex;gap:8px;justify-content:center;align-items:center;height:20px;margin-bottom:4px}
+.dots i{width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5b4a38,#140d07);box-shadow:inset 0 1px 2px #000,0 1px 0 #ffffff26;transition:background .2s,box-shadow .2s}
+.dots i.on{background:radial-gradient(circle at 35% 30%,#fff6c8,#f2c14e 45%,#a8791d);box-shadow:0 0 8px 1px #f2c14ecc,0 1px 0 #0008}
 .hand{display:flex;justify-content:center;align-items:center;gap:8px;height:22px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#c9b591;text-shadow:0 1px 0 #000c;white-space:nowrap;overflow:hidden}
 .hand b{font-size:15px;letter-spacing:0;text-transform:none;color:#f6e6bd}
 .botP .hand{margin-bottom:3px}
@@ -106,7 +121,19 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
 .loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font:400 20px "Alfa Slab One",Georgia,serif;color:var(--gold)}
 .result{position:absolute;left:50%;top:50%;width:min(80%,330px);transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;text-align:center;padding:16px 16px 14px;border-radius:18px;
  background:#120a06e6;border:2px solid var(--gold);box-shadow:0 0 0 4px #0008,0 18px 40px #000c;transition:opacity .25s,transform .35s cubic-bezier(.2,1.4,.4,1)}
-.result.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.result.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.ra{display:flex;gap:10px;margin-top:12px}
+.pb{flex:1;min-height:44px;border-radius:12px;font-weight:800;font-size:15px;color:#f6e6bd;text-shadow:0 -1px 0 #000a;border:1px solid #1a0d05;
+ background:var(--noise),linear-gradient(#ffffff26,#ffffff00 50%),linear-gradient(#6b3d1f,#3a1f0d);box-shadow:inset 0 1px 0 #ffffff33,0 3px 0 #1a0d05,0 5px 8px #0008;transition:transform .08s}
+.pb.alt{color:#2b1a0a;text-shadow:0 1px 0 #fff;border-color:#7a6a4a;background:linear-gradient(#ffffff90,#ffffff20 50%),linear-gradient(#fffaf0,#d9caa8);box-shadow:inset 0 1px 0 #fff,0 3px 0 #7a6a4a,0 5px 8px #0008}
+.pb:active{transform:translateY(3px)}
+.perm{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#000b;padding:20px;animation:fade .25s}
+.perm[hidden]{display:none}
+.pp{width:min(100%,340px);text-align:center;padding:20px 18px 16px;border-radius:18px;
+ background:var(--screw) 10px 10px/9px 9px no-repeat,var(--screw) calc(100% - 10px) 10px/9px 9px no-repeat,var(--screw) 10px calc(100% - 10px)/9px 9px no-repeat,var(--screw) calc(100% - 10px) calc(100% - 10px)/9px 9px no-repeat,var(--brass);
+ border:2px solid var(--brassD);box-shadow:inset 0 1px 0 #fffb,inset 0 -3px 6px #0004,0 18px 40px #000c}
+.pp b{display:block;font:400 26px/1.1 "Alfa Slab One",Georgia,serif;color:#3a2508;text-shadow:0 1px 0 #fff9}
+.pp span{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:#4a3210}
 .result b{display:block;font:400 clamp(24px,7.4vw,32px)/1.1 "Alfa Slab One",Georgia,serif;color:var(--gold);text-wrap:balance}
 .result span{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:var(--ink);text-wrap:balance}
 .result.lose{border-color:#ff8a8a}.result.lose b{color:#ffb0a0}
@@ -132,7 +159,7 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
 .btn:disabled{opacity:.5;cursor:default;transform:none}
 </style>
 <div class="scene" id="scene"></div>
-<span id="hHand" hidden></span><span id="pHand" hidden></span>
+
 <div class="toast" id="toast" role="status"></div>
 <div class="rain" id="rain" aria-hidden="true"></div>
 
@@ -146,13 +173,16 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
 </div></div>
   <div class="stage" id="stage">
     <canvas id="cv" aria-label="Game table: tap your dice to keep them"></canvas>
-    <div class="result" id="result" role="status"><b id="rT"></b><span id="rS"></span></div>
+    <div class="result" id="result" role="status"><b id="rT"></b><span id="rS"></span><div class="ra"><button class="pb" id="again">Play again</button><button class="pb alt" id="tomenu">Main menu</button></div></div>
+    <button class="rr" id="reroll" aria-label="Roll"><span>Roll</span></button>
+    <b class="hres dres" id="hHand"></b>
     <div class="banner" id="banner"></div>
     <div class="loading" id="loading">Setting up the table…</div>
   </div>
   <div class="botP tex" id="botP"><div class="in">
   <div>
-    <div class="mid"><div class="msg" id="msg">Pick your bet and roll</div><div class="sub" id="sub">Two rolls each: after the first, tap the dice you want to keep.</div></div>
+    <div class="drow"><b class="hres" id="pHand"></b><div class="dots" id="dots" aria-label="Roll 0 of 3"><i></i><i></i><i></i></div><span></span></div>
+    <div class="mid" hidden><div class="msg" id="msg">Pick your bet and roll</div><div class="sub" id="sub">Three rolls each.</div></div>
     <div class="bar" id="bar"></div>
   </div>
  </div></div>
@@ -221,8 +251,10 @@ td{padding:7px 2px;border-bottom:1px solid #ffffff18;font-size:14px}td:last-chil
  box-shadow:inset 0 1px 0 #fff,inset 0 -3px 6px #0002,0 4px 0 #7a6a4a,0 7px 12px #000b!important}
 .btn:active{transform:translateY(3px)}.btn:disabled{filter:grayscale(.6) brightness(.8);opacity:1!important}
 /* messaggi su un'etichetta in pelle incassata */
-.mid{height:62px!important;padding:5px 10px 0!important;border-radius:12px;background:linear-gradient(#21140b,#120b06);box-shadow:inset 0 3px 8px #000d,inset 0 0 0 1px #00000080,0 1px 0 #ffffff1f;outline:1px dashed #c9a25a55;outline-offset:-5px}
-.msg{text-shadow:0 1px 0 #000,0 -1px 0 #ffffff14!important}
+.mid[hidden]{display:none!important}
+.mid{height:36px!important;padding:6px 12px 0!important;border-radius:12px;background:linear-gradient(#21140b,#120b06);box-shadow:inset 0 3px 8px #000d,inset 0 0 0 1px #00000080,0 1px 0 #ffffff1f;outline:1px dashed #c9a25a55;outline-offset:-5px}
+.msg{text-shadow:0 1px 0 #000,0 -1px 0 #ffffff14!important;font-size:18px!important;height:24px!important;line-height:24px!important}
+.mid .sub{display:none!important}
 /* etichette delle mani: targhette d'ottone */
 .hl{background:var(--brass)!important;color:#5a3d0e!important;border:1px solid var(--brassD);box-shadow:inset 0 1px 0 #fffa,0 2px 4px #000a;text-shadow:0 1px 0 #fff8}
 .hl b{color:#2b1a05!important}
@@ -248,6 +280,13 @@ td{padding:7px 2px;border-bottom:1px solid #ffffff18;font-size:14px}td:last-chil
 .toast{background:linear-gradient(#fbf3df,#eadcb9)!important;color:#2b1a0a!important;border:1px solid #8a6526;box-shadow:0 2px 0 #5e400c,0 10px 24px #000b!important}
 
 </style>
+<div class="perm" id="perm" hidden>
+  <div class="pp" role="dialog" aria-modal="true" aria-labelledby="ppT">
+    <b id="ppT">Motion sensors</b>
+    <span>Shake the phone to roll, and see the shadows move as you tilt it. iPhone will then ask you to allow motion access.</span>
+    <div class="ra"><button class="pb" id="permOk">Enable</button><button class="pb alt" id="permNo">Not now</button></div>
+  </div>
+</div>
 <div class="sheet" id="sheet" hidden>
   <div class="panel tex" role="dialog" aria-modal="true" aria-labelledby="shT">
     <div class="shHead tex"><button class="nb x" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back</button><h2 id="shT"></h2><span style="width:76px;flex:none"></span></div>
@@ -413,10 +452,10 @@ hemi.intensity=.42;scene.environmentIntensity=.32;
 // aspetta che le barre abbiano l'altezza definitiva prima di misurare lo spazio del tavolo
 try{await Promise.race([document.fonts.ready,wait(1500)])}catch(e){}
 await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-const W=6.2,DS=.78,HALF=DS/2,LG=1.05,IW=.14,LGH=.5,HS=.55;// LGH/HS: vaschetta e dadi del banco più piccoli
+const W=6.2,DS=.93,HALF=DS/2,LG=1.01,IW=.08,LGH=.5,HS=.431,SPH=DS*HS*1.06;// SPH: passo dei dadi del banco, quasi attaccati// LGH/HS: vaschetta e dadi del banco più piccoli
 // profondità del tavolo scelta per riempire lo spazio disponibile (app solo in verticale)
-const D=(()=>{const st=document.getElementById('stage'),w=st.clientWidth||393,h=st.clientHeight||540,outW=W+2*.42+.24;
-  return Math.max(5.2,Math.min(9.4,outW*h/w-(2*IW+LG+LGH+2*.42)-.24))})();// LG: profondità della vaschetta, IW: spessore sponda interna
+const D=(()=>{const st=document.getElementById('stage'),w=st.clientWidth||393,h=st.clientHeight||540,outW=W+2*.2+.16;
+  return Math.max(5.2,Math.min(9.4,outW*h/w-(2*IW+LG+LGH+2*.2)-.16))})();// LG: profondità della vaschetta, IW: spessore sponda interna
 function canvasTex(c,rep){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MAXANI;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t}
 function feltCanvas(room,name,id){
   const Wc=768,Hc=Math.round(768*D/W),K=4/3,c=document.createElement('canvas');c.width=Math.round(Wc*K);c.height=Math.round(Hc*K);const g=c.getContext('2d');g.scale(K,K);
@@ -494,7 +533,7 @@ const woodMat=new THREE.MeshStandardMaterial({roughness:.5,metalness:0});
 const trimMat=new THREE.MeshStandardMaterial({roughness:.28,metalness:0});
 const baseMat=new THREE.MeshStandardMaterial({roughness:.7,color:0x140a05});
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,D),feltMat);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
-const RH=.62,RT=.42,ZTP=D/2+IW+LG/2,ZTH=D/2+IW+LGH/2,ZT=ZTP;// centri delle vaschette (tu / banco)
+const RH=.52,RT=.2,ZTP=D/2+IW+LG/2,ZTH=D/2+IW+LGH/2,ZT=ZTP;// centri delle vaschette (tu / banco)
 const OUTP=D/2+IW+LG,OUTH=D/2+IW+LGH,CZ=(OUTP-OUTH)/2;// bordi esterni e centro del tavolo
 const trayMat=new THREE.MeshStandardMaterial({roughness:1,color:0x222222});
 const bevCache={};
@@ -511,11 +550,13 @@ function box(sx,sy,sz,x,y,z,mat,shadow=true){const rot=sz>sx,b=Math.min(.07,Math
   // sponda interna tra tavolo e vaschetta
   box(W,.5,IW,0,.21,sz*(D/2+IW/2),woodMat);box(W+.01,.05,IW+.03,0,.47,sz*(D/2+IW/2),trimMat,false);
   // fondo della vaschetta
-  const t=new THREE.Mesh(new THREE.PlaneGeometry(W,lg),trayMat);t.rotation.x=-Math.PI/2;t.position.set(0,.004,sz*zt);t.receiveShadow=true;scene.add(t);
+  const tw=sz>0?W:5*SPH+.14;
+  const t=new THREE.Mesh(new THREE.PlaneGeometry(tw,lg),trayMat);t.rotation.x=-Math.PI/2;t.position.set(0,.004,sz*zt);t.receiveShadow=true;scene.add(t);
+  if(sz<0){const ww=(W-tw)/2;[-1,1].forEach(sx=>{box(ww,.24,lg,sx*(tw/2+ww/2),.12,sz*zt,woodMat);box(ww+.01,.035,lg+.01,sx*(tw/2+ww/2),.25,sz*zt,trimMat,false)})}
   // divisori: cinque scomparti, uno per dado
-  for(let k=1;k<5;k++){const x=-W/2+k*W/5;box(.09,dh,lg,x,dh/2,sz*zt,woodMat);box(.11,.04,lg+.01,x,dh+.01,sz*zt,trimMat,false)}});
+  if(sz>0)for(let k=1;k<6;k++){const x=-W/2+k*W/6;box(.07,dh,lg,x,dh/2,sz*zt,woodMat);box(.09,.04,lg+.01,x,dh+.01,sz*zt,trimMat,false)}});
 Object.assign(key.shadow.camera,{left:-(W/2+RT+1),right:W/2+RT+1,top:OUTH+RT+1.5,bottom:-(OUTP+RT+1.5)});key.target.position.set(0,0,CZ);scene.add(key.target);key.shadow.camera.updateProjectionMatrix();
-const base=new THREE.Mesh(new THREE.BoxGeometry(W+RT*2+.5,.5,OUTP+OUTH+RT*2+.5),baseMat);base.position.set(0,-.29,CZ);base.receiveShadow=true;scene.add(base);
+const base=new THREE.Mesh(new THREE.BoxGeometry(W+RT*2+.2,.5,OUTP+OUTH+RT*2+.2),baseMat);base.position.set(0,-.29,CZ);base.receiveShadow=true;scene.add(base);
 
 /* fisica */
 const world=new CANNON.World({gravity:new CANNON.Vec3(0,-32,0)});
@@ -561,10 +602,10 @@ for(const w of ['p','h'])for(let i=0;i<5;i++){
   const mesh=new THREE.Mesh(dieGeo,matsFor(curSet()));mesh.castShadow=true;mesh.receiveShadow=true;mesh.visible=false;mesh.userData={w,i};scene.add(mesh);
   const ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:0xf2c14e,transparent:true,opacity:.95,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring);
   const blob=new THREE.Mesh(blobGeo,new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false,opacity:.6}));blob.rotation.x=-Math.PI/2;blob.visible=false;blob.renderOrder=1;scene.add(blob);mesh.userData.blob=blob;
-  if(w==='h'){mesh.scale.setScalar(HS);ring.scale.setScalar(HS);blob.scale.setScalar(HS)}
+  if(w==='h'){mesh.scale.setScalar(HS);ring.scale.setScalar(HS*.78);blob.scale.setScalar(HS)}
   const body=new CANNON.Body({mass:1,material:mDie,shape:new CANNON.Box(new CANNON.Vec3(HALF,HALF,HALF)),allowSleep:true,sleepSpeedLimit:.03,sleepTimeLimit:.45,linearDamping:.1,angularDamping:.22});
   let glow=null;if(w==='p'){glow=new THREE.Mesh(dieGeo,glowMat);glow.scale.setScalar(1.1);glow.visible=false;glow.renderOrder=2;mesh.add(glow)}
-  const d={w,i,mesh,ring,body,glow,inWorld:false,where:'off',anim:null,val:0,lastSnd:0};
+  const d={w,i,mesh,ring,body,glow,slot:null,inWorld:false,where:'off',anim:null,val:0,lastSnd:0};
   body.addEventListener('collide',e=>{const now=performance.now();if(now-d.lastSnd<45)return;let v=0;try{v=Math.abs(e.contact.getImpactVelocityAlongNormal())}catch(_){}
     if(v<.8)return;d.lastSnd=now;clack(Math.min(1,v/14)*.8,woodBodies.has(e.body)||e.body.material===mDie)});
   dice[w].push(d);
@@ -593,17 +634,17 @@ const SLOTUP=[[0,1,0],[0,1,0],[0,0,-1],[0,0,1],[0,1,0],[0,1,0]].map(a=>new THREE
 const UPRIGHT=SLOTN.map((n,k)=>{const u=SLOTUP[k],r=new THREE.Vector3().crossVectors(n,u);
   const Ml=new THREE.Matrix4().makeBasis(n,u,r),Mt=new THREE.Matrix4().makeBasis(new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,-1),new THREE.Vector3(-1,0,0));
   return new THREE.Quaternion().setFromRotationMatrix(Mt.multiply(Ml.transpose()))});
-const slotPos=(w,i)=>w==='p'?new THREE.Vector3((i-2)*W/5,HALF+.005,ZTP):new THREE.Vector3((i-2)*W/5,HALF*HS+.005,-ZTH);
+const slotPos=(w,i)=>w==='p'?new THREE.Vector3((i-1.5)*W/6,HALF+.005,ZTP):new THREE.Vector3((i-2)*SPH,HALF*HS+.005,-ZTH);
 let animCount=0;
 function tween(d,p1,q1,dur=420,arc=.9){if(d.anim){const o=d.anim;d.anim=null;animCount--;o.res()}
   return new Promise(res=>{animCount++;d.anim={p0:d.mesh.position.clone(),q0:d.mesh.quaternion.clone(),p1,q1,t0:performance.now(),dur,arc,res}})}
 // mette in ordine i dadi nella vaschetta: prima i gruppi più numerosi, poi i valori più alti (es. A A K K 9)
 function trayOrder(list){const c={};list.forEach(d=>c[d.val]=(c[d.val]||0)+1);return list.slice().sort((a,b)=>c[b.val]-c[a.val]||b.val-a.val||a.i-b.i)}
+function freeSlot(w){const used=new Set(dice[w].filter(d=>d.slot!=null).map(d=>d.slot));for(let k=0;k<5;k++)if(!used.has(k))return k;return 0}
 function layoutTray(w,fresh){
-  const list=trayOrder(dice[w].filter(d=>d.where==='tray'));
-  return Promise.all(list.map((d,k)=>{const p=slotPos(w,k);
-    if(d!==fresh&&!d.anim&&d.mesh.position.distanceTo(p)<.01)return null;
-    return tween(d,p,UPRIGHT[SLOTVAL.indexOf(d.val)],d===fresh?420:300,w==='h'?.1:(d===fresh?.9:.25))}));
+  if(!fresh)return Promise.resolve();
+  if(fresh.slot==null)fresh.slot=w==='h'?fresh.i:freeSlot(w);
+  return tween(fresh,slotPos(w,fresh.slot),UPRIGHT[SLOTVAL.indexOf(fresh.val)],420,w==='h'?.1:.9);
 }
 async function toTray(d){
   if(d.where==='tray')return;
@@ -612,16 +653,16 @@ async function toTray(d){
   await layoutTray(d.w,d);clack(.4,true);
 }
 async function toTable(d){
-  if(d.where!=='tray')return;d.where='moving';layoutTray(d.w);
-  const sg=d.w==='p'?1:-1,p1=new THREE.Vector3((d.i-2)*1.05+(Math.random()-.5)*.3,HALF,sg*(1.2+Math.random()*1.2));
+  if(d.where!=='tray')return;d.where='moving';d.slot=null;
+  const sg=d.w==='p'?1:-1,p1=new THREE.Vector3((d.i-2)*.95+(Math.random()-.5)*.3,HALF,sg*(1.2+Math.random()*1.2));
   const q1=UPRIGHT[SLOTVAL.indexOf(d.val)].clone().premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),(Math.random()-.5)*.8));
   await tween(d,p1,q1);
   const b=d.body;b.type=CANNON.Body.DYNAMIC;b.updateMassProperties();b.position.set(p1.x,p1.y,p1.z);b.quaternion.set(q1.x,q1.y,q1.z,q1.w);b.velocity.set(0,0,0);b.angularVelocity.set(0,0,0);
   if(!d.inWorld){world.addBody(b);d.inWorld=true}b.sleep();d.where='table';clack(.3,false);
 }
 const animsDone=async()=>{while(animCount>0)await wait(40)};
-function ringShow(d,color){if(!color){d.ring.visible=false;return}d.ring.material.color.set(color);d.ring.visible=true}
-function hideDice(w){shadowFrames=10;if(w==='p')selecting=false;dice[w].forEach(d=>{d.mesh.visible=false;d.mesh.userData.blob.visible=false;d.where='off';if(d.anim){d.anim.res();d.anim=null;animCount--}ringShow(d,null);if(d.inWorld){world.removeBody(d.body);d.inWorld=false}d.body.type=CANNON.Body.DYNAMIC;d.body.updateMassProperties()})}
+function ringShow(d,color){d.ring.visible=false}
+function hideDice(w){shadowFrames=10;dice[w].forEach(d=>d.slot=null);if(w==='p')selecting=false;dice[w].forEach(d=>{d.mesh.visible=false;d.mesh.userData.blob.visible=false;d.where='off';if(d.anim){d.anim.res();d.anim=null;animCount--}ringShow(d,null);if(d.inWorld){world.removeBody(d.body);d.inWorld=false}d.body.type=CANNON.Body.DYNAMIC;d.body.updateMassProperties()})}
 
 async function throwDice(w,idx,strength=1){
   const sgn=w==='p'?1:-1;
@@ -673,11 +714,22 @@ cv.addEventListener('pointerup',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e
 
 /* etichette delle mani agganciate ai bordi del feltro */
 const tagV=new THREE.Vector3();
-function placeTags(){return;const h=stage.clientHeight;
+const rrA=new THREE.Vector3(),rrB=new THREE.Vector3();let rrKey='';
+function placeTags(){const b=$('reroll'),show=true;
+  if(!show){if(b.style.display!=='none')b.style.display='none';rrKey='';return}
+  b.disabled=busy||phase==='rolling'||phase==='house'||phase==='over'||(phase==='bet'&&(S.chips<tab().bets[0]||S.bet>S.chips));rrA.set((0-2.5)*W/6,HALF,ZTP).project(camera);rrB.set((0-2.5)*W/6+DS/2,HALF,ZTP).project(camera);
+  const w=stage.clientWidth,h=stage.clientHeight,sz=Math.abs(rrB.x-rrA.x)*w,x=(rrA.x+1)/2*w-sz/2,y=(1-rrA.y)/2*h-sz/2,k=[x|0,y|0,sz|0].join();
+  if(k!==rrKey){rrKey=k;b.style.cssText=`display:grid;left:${x}px;top:${y}px;width:${sz}px;height:${sz}px`}}
+const drA=new THREE.Vector3();let drKey='';
+function placeDealerTag(){const el=$('hHand');if(!el.textContent){if(el.style.display!=='none')el.style.display='none';drKey='';return}
+  const tw=5*SPH+.14,x=tw/2+(W-tw)/4;drA.set(x,.27,-ZTH).project(camera);
+  const k=Math.round((drA.x+1)/2*stage.clientWidth)+','+Math.round((1-drA.y)/2*stage.clientHeight);
+  if(k!==drKey){drKey=k;const [l,t]=k.split(',');el.style.display='block';el.style.left=l+'px';el.style.top=t+'px'}}
+function placeTagsOld(){const h=stage.clientHeight;
   tagV.set(0,0,-D/2+.12).project(camera);$('hlH').style.top=((1-tagV.y)/2*h)+'px';
   tagV.set(0,0,D/2-.12).project(camera);$('hlP').style.top=((1-tagV.y)/2*h)+'px';$('hlP').style.transform='translate(-50%,-100%)'}
 /* ciclo di disegno */
-let last=performance.now(),slowAcc=[],pendingPR=0;
+let last=performance.now(),slowAcc=[],pendingPR=0;const lightT=new THREE.Vector3(),lightDef=new THREE.Vector3(-5,9,6).normalize(),lightD=lightDef.clone();
 function loop(now){
   const rawDt=(now-last)/1000,dt=Math.min(.05,rawDt);last=now;
   // qualità adattiva: se durante i lanci i fotogrammi sono lenti, abbassa un po' la densità di pixel
@@ -694,12 +746,16 @@ function loop(now){
     else if(d.where==='table'){d.mesh.position.set(d.body.position.x,d.body.position.y,d.body.position.z);d.mesh.quaternion.set(d.body.quaternion.x,d.body.quaternion.y,d.body.quaternion.z,d.body.quaternion.w)}
     {const bl=d.mesh.userData.blob,sc=d.w==='h'?HS:1,hgt=Math.max(0,d.mesh.position.y-HALF*sc),k=Math.min(1,hgt/1.4);
       bl.visible=true;bl.position.set(d.mesh.position.x+.06,.008,d.mesh.position.z+.05);bl.scale.setScalar(sc*(1+k*.8));bl.material.opacity=.62*(1-k*.75)}
-    if(d.glow)d.glow.visible=selecting&&d.where==='tray';
+    if(d.glow)d.glow.visible=false;
     if(d.ring.visible){d.ring.position.set(d.mesh.position.x,.012,d.mesh.position.z);d.ring.material.opacity=.9}}
   const f=1-Math.exp(-dt*2.6);camNow.z+=(camGoal.z-camNow.z)*f;camNow.k+=(camGoal.k-camNow.k)*f;
   const dist=baseDist*camNow.k;target.set(0,0,camNow.z+CZ);camera.position.set(0,dist,camNow.z+CZ);camera.lookAt(target);
   if(pLife>0){pLife-=dt;for(let i=0;i<PN;i++){pVel[i*3+1]-=18*dt;pPos[i*3]+=pVel[i*3]*dt;pPos[i*3+1]+=pVel[i*3+1]*dt;pPos[i*3+2]+=pVel[i*3+2]*dt}pGeo.attributes.position.needsUpdate=true;pMat.opacity=Math.min(1,pLife)}else pMat.opacity=0;
-  placeTags();
+  placeTags();placeDealerTag();
+  if(S.tilt&&gravSeen){const t=lightT.copy(grav).normalize();if(t.y<.45){t.y=.45;t.normalize()}
+    const k=1-Math.exp(-dt*5),before=lightD.clone();lightD.lerp(t,k).normalize();
+    key.position.set(lightD.x*13,lightD.y*13,CZ+lightD.z*13);if(before.distanceToSquared(lightD)>1e-6)shadowFrames=Math.max(shadowFrames,2)}
+  else if(lightD.distanceToSquared(lightDef)>1e-5){lightD.lerp(lightDef,1-Math.exp(-dt*5)).normalize();key.position.set(lightD.x*13,lightD.y*13,CZ+lightD.z*13);shadowFrames=Math.max(shadowFrames,2)}
   if(moving)shadowFrames=6;if(shadowFrames>0){renderer.shadowMap.needsUpdate=true;shadowFrames--}
   renderer.render(scene,camera);
   requestAnimationFrame(loop);
@@ -719,7 +775,7 @@ function buildRoom(){
   if(feltMat.map)feltMat.map.dispose();feltMat.map=canvasTex(feltCanvas(r,t.n,id));feltMat.needsUpdate=true;
   if(woodMat.map)woodMat.map.dispose();woodMat.map=canvasTex(woodCanvas(r.wood),[.25,1]);woodMat.needsUpdate=true;
   trimMat.color.set(r.trim);trimMat.metalness=r.trimMetal;baseMat.color.set(r.wood).multiplyScalar(.35);
-  shadowFrames=10;key.color.setHex(r.key);hemi.color.setHex(r.hemi[0]);hemi.groundColor.setHex(r.hemi[1]);lamp.color.setHex(r.lamp);lamp.intensity=r.lampI;
+  document.body.style.setProperty('--woodc',r.wood);shadowFrames=10;key.color.setHex(r.key);hemi.color.setHex(r.hemi[0]);hemi.groundColor.setHex(r.hemi[1]);lamp.color.setHex(r.lamp);lamp.intensity=r.lampI;
   const lux=id==='grancasino'||id==='imperiale';document.querySelectorAll('.tex').forEach(e=>e.classList.toggle('stitched',lux));
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue('--panel').trim()||'#4a2a15';
 }
@@ -749,13 +805,14 @@ const SHEETS={
     return '<div class="set">'+m.map(([k,t,d,ic])=>`<button class="card" ${k==='play'?'data-back':'data-go="'+k+'"'}><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800;font-size:20px">${ic}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')+'</div>'}},
   stats:{t:'Stats',html(){return `<div class="stats"><div><b>${S.hands}</b><span>hands</span></div><div><b>${S.wins}</b><span>won</span></div><div><b>${S.maxStreak}</b><span>best streak</span></div></div><p class="note" style="text-align:center">Chips ${fmt(S.chips)} · best ${fmt(S.best)}</p>`}},
   help:{t:'Help',html(){
-    return `<p class="rules">Faces: 9, 10, J, Q, K, A (pips 1 to 6 on the pip dice). Roll all five dice, tap the ones to keep (they go to the tray in front of you; tap again to put them back) and reroll the rest once. Then the dealer rolls straight into its own strip at the top. Use Back to reach the menu (rooms, dice shop, stats, settings). Higher hand wins; on equal hands the higher dice win. A tie returns your bet. A straight is five in a row: 9‑10‑J‑Q‑K or 10‑J‑Q‑K‑A; five different dice with a gap (for example A‑K‑Q‑10‑9) are Nothing, the lowest hand. A straight beats a full house, because with dice it is rarer.</p>
+    return `<p class="rules">Faces: 9, 10, J, Q, K, A (pips 1 to 6 on the pip dice). Each hand has three rounds: you roll, then the dealer rolls, three times. roll all five dice, tap the ones to keep (they go to the tray in front of you; tap again to put them back), then tap the red Roll button at the left of your tray (or shake the phone) to reroll the rest. The same button makes the first roll. The three lights at the bottom show which roll you are on. Then the dealer rolls straight into its own strip at the top. Use Back to reach the menu (rooms, dice shop, stats, settings). Higher hand wins; on equal hands the higher dice win. A tie returns your bet. A straight is five in a row: 9‑10‑J‑Q‑K or 10‑J‑Q‑K‑A; five different dice with a gap (for example A‑K‑Q‑10‑9) are Nothing, the lowest hand. A straight beats a full house, because with dice it is rarer.</p>
     <table>`+H.slice().reverse().map(([n,m])=>`<tr><td>${n}</td><td>pays ${m}× your bet</td></tr>`).join('')+'</table>'}},
   settings:{t:'Settings',html(){
     return `<div class="set">
       <button class="card" id="snd" aria-pressed="${!S.mute}"><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800">${S.mute?'×':'♪'}</span><span><b>Sound</b><small>${S.mute?'Off — tap to turn on':'On — tap to turn off'}</small></span></button>
       <button class="card" id="shake" aria-pressed="${shakeOn}"><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800;font-size:20px">≋</span><span><b>Shake to roll</b><small>${shakeMsg||(shakeOn?'On: the harder you shake, the harder you throw':'Tap to turn on the motion sensor')}</small></span></button>
-      <p class="note" style="text-align:center;margin-top:6px">Version 28</p>
+      <button class="card" id="tilt" aria-pressed="${S.tilt&&motionOn}"><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800;font-size:18px">◐</span><span><b>Shadows follow the phone</b><small>${S.tilt&&motionOn?'On: tilt the phone and the light moves as if it were the table':'Tap to turn on (uses the motion sensor)'}</small></span></button>
+      <p class="note" style="text-align:center;margin-top:6px">Version 38</p>
       <button class="danger" id="reset">${resetArmed?'Tap again to confirm':'Start over (you also lose rooms and dice)'}</button></div>`}}
 };
 let sheetParent=null;
@@ -774,10 +831,10 @@ function render(){
   if(phase==='bet'){
     if(S.chips<10)h='<button class="btn" id="refill">Refill 500 chips</button>';
     else if(S.chips<t.bets[0])h='<button class="btn" id="down">Not enough chips: back to the Tavern</button>';
-    else h='<div class="bets">'+t.bets.map((v,i)=>`<button class="chip" style="--c:${COLS[i]}" data-b="${v}" aria-pressed="${v===S.bet}" aria-label="Bet ${v}" ${v>S.chips?'disabled':''}>${v>=1000?v/1000+'k':v}</button>`).join('')+`</div><button class="btn" id="roll" ${busy?'disabled':''}>Roll · ${fmt(S.bet)}</button>`;
+    else h='<div class="bets" style="margin:0 auto;gap:12px">'+t.bets.map((v,i)=>`<button class="chip" style="--c:${COLS[i]}" data-b="${v}" aria-pressed="${v===S.bet}" aria-label="Bet ${v}" ${v>S.chips?'disabled':''}>${v>=1000?v/1000+'k':v}</button>`).join('')+'</div>';
   }
-  else if(phase==='hold')h=`<button class="btn alt" id="stand" ${busy?'disabled':''}>Stand</button><button class="btn" id="reroll" ${busy?'disabled':''}>Reroll</button>`;
-  else h=`<button class="btn" disabled>${phase==='house'?'Dealer playing…':'Dice rolling…'}</button>`;
+
+  else h='<div class="bets" style="margin:0 auto;gap:12px">'+t.bets.map((v,i)=>`<button class="chip" style="--c:${COLS[i]}" aria-pressed="${v===S.bet}" disabled>${v>=1000?v/1000+'k':v}</button>`).join('')+'</div>';
   $('bar').innerHTML=h;
   renderSheet();
 }
@@ -795,56 +852,51 @@ function bannerShow(t){const b=$('banner');b.textContent=t;b.classList.remove('o
 function chipRain(n){const r=$('rain');r.innerHTML=Array.from({length:n},()=>{const c=COLS[Math.floor(Math.random()*4)];
   return `<i style="left:${(Math.random()*96).toFixed(1)}%;background:${c};--r:${Math.round(Math.random()*720-360)}deg;animation-duration:${(1.6+Math.random()*1.4).toFixed(2)}s;animation-delay:${(Math.random()*.8).toFixed(2)}s"></i>`}).join('');
   setTimeout(()=>{r.innerHTML=''},4000)}
-function updateHoldHint(){if(phase!=='hold')return;const n=dice.p.filter(d=>d.where==='tray').length;
-  $('sub').textContent=n===0?'Tap the dice to keep: they go to the tray in front of you.':n===5?'Keeping all five: tap Stand.':'In your tray: '+n+(n===1?' die':' dice')+'. Tap one to put it back in play.'}
+function updateHoldHint(){if(phase!=='hold')return;const n=dice.p.filter(d=>d.where==='tray').length,h=evalHand(P).name;
+  $('msg').textContent=n===0?h+' · tap dice to keep':n===5?h+' · tap Stand':h+' · '+n+' kept'}
 const valsOf=w=>dice[w].map(d=>d.val);
 // il banco tira "dietro le quinte": i dadi cadono girando direttamente nel suo scomparto
 async function dealerToss(idx){
   for(const i of idx){const d=dice.h[i];d.val=Math.floor(Math.random()*6);
-    const at=d.where==='tray'?d.mesh.position.clone():slotPos('h',i);
+    d.slot=i;const at=slotPos('h',i);
     d.where='tray';d.mesh.visible=true;d.mesh.position.copy(at).add(new THREE.Vector3(0,.35,0));
     d.mesh.quaternion.setFromEuler(new THREE.Euler(Math.random()*6.3,Math.random()*6.3,Math.random()*6.3));
     tween(d,at,UPRIGHT[SLOTVAL.indexOf(d.val)],480,.12).then(()=>clack(.32,true));await wait(110)}
-  await animsDone();await wait(200);await layoutTray('h');
+  await animsDone();await wait(120);
 }
 async function allToTray(w){for(const d of dice[w]){if(d.where==='table'){toTray(d);await wait(90)}}await animsDone()}
 
-async function start(strength=1){
-  if(busy||phase!=='bet'||S.bet>S.chips)return;busy=true;armed=null;closeSheet();hideResult();
-  S.chips-=S.bet;save();chipSnd();
-  hideDice('h');hideDice('p');$('hHand').textContent='—';$('pHand').textContent='—';
-  phase='rolling';render();setMsg('Rolling…','');focus('p');
-  await throwDice('p',[0,1,2,3,4],strength);P=valsOf('p');
-  const e=evalHand(P);$('pHand').textContent=e.name;
-  phase='hold';selecting=true;busy=false;render();
-  setMsg(e.name+'!','');updateHoldHint();
-}
-async function reroll(strength=1){
-  if(busy||phase!=='hold')return;busy=true;await animsDone();
-  const idx=[0,1,2,3,4].filter(i=>dice.p[i].where==='table');
-  if(!idx.length){busy=false;return stand()}
-  phase='rolling';render();setMsg('Second roll…','');
-  await throwDice('p',idx,strength);P=valsOf('p');
-  $('pHand').textContent=evalHand(P).name;busy=false;stand();
-}
-async function stand(){
-  busy=true;phase='house';selecting=false;render();await animsDone();
-  P=valsOf('p');const pe=evalHand(P);$('pHand').textContent=pe.name;
-  setMsg("Dealer's turn",'You have '+lower(pe.name)+'.');
-  await allToTray('p');
-  await wait(300);focus('h');await wait(200);
-  await dealerToss([0,1,2,3,4]);B=valsOf('h');
-  let be=evalHand(B);$('hHand').textContent=be.name;
-  if(cmp(be,pe)<=0&&be.rank<4){
-    await wait(450);
-    const keep=new Set(be.groups.filter(g=>g[0]>=2).map(g=>g[1]));
-    setMsg('Dealer rerolls…','Keeps '+[...keep].map(v=>F[v]).join(' and ')+'.');
-    const idx=[0,1,2,3,4].filter(i=>!keep.has(dice.h[i].val));
-    dice.h.forEach((d,i)=>{if(!idx.includes(i))ringShow(d,0xf2c14e)});await wait(800);
-    await dealerToss(idx);dice.h.forEach(d=>ringShow(d,null));B=valsOf('h');
-    be=evalHand(B);$('hHand').textContent=be.name;
+let rollNo=0;
+function setDots(n){rollNo=n;[...$('dots').children].forEach((el,i)=>el.classList.toggle('on',i===n-1));$('dots').setAttribute('aria-label','Roll '+n+' of 3')}
+// Tre fasi in parallelo: a ogni Roll tiri tu e tira anche il banco. Dopo la terza si confrontano le mani.
+function dealerPlan(){const be=evalHand(B);if(be.rank>=4)return[];
+  const keep=new Set(be.groups.filter(g=>g[0]>=2).map(g=>g[1]));return [0,1,2,3,4].filter(i=>!keep.has(dice.h[i].val))}
+async function playRound(strength=1){
+  if(busy)return;
+  if(phase==='bet'){
+    if(S.bet>S.chips||S.chips<tab().bets[0])return;
+    busy=true;armed=null;closeSheet();hideResult();S.chips-=S.bet;save();chipSnd();
+    hideDice('h');hideDice('p');$('pHand').textContent='';$('hHand').textContent='';setDots(1);phase='rolling';render();
+    await throwDice('p',[0,1,2,3,4],strength);P=valsOf('p');$('pHand').textContent=evalHand(P).name;
+    await wait(350);await dealerToss([0,1,2,3,4]);B=valsOf('h');$('hHand').textContent=evalHand(B).name;
+    phase='hold';busy=false;render();return;
   }
-  await wait(250);focus('all');
+  if(phase!=='hold')return;
+  busy=true;await animsDone();
+  const n=rollNo+1;setDots(n);phase='rolling';render();
+  const idx=[0,1,2,3,4].filter(i=>dice.p[i].where==='table');
+  if(idx.length){await throwDice('p',idx,strength);P=valsOf('p');$('pHand').textContent=evalHand(P).name}
+  const hIdx=dealerPlan();if(hIdx.length){await wait(350);await dealerToss(hIdx);B=valsOf('h');$('hHand').textContent=evalHand(B).name}
+  busy=false;
+  if(n>=3)return finish();
+  phase='hold';render();
+}
+const start=playRound,reroll=playRound;
+async function finish(){
+  busy=true;phase='house';render();await animsDone();
+  await allToTray('p');await animsDone();
+  P=valsOf('p');B=valsOf('h');const pe=evalHand(P),be=evalHand(B);
+  await wait(250);
   const res=cmp(pe,be);S.hands++;
   if(res>0){const m=H[pe.rank][1],win=S.bet*m;S.chips+=S.bet+win;S.wins++;S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);
     dice.p.forEach(d=>ringShow(d,0x7cffb2));
@@ -857,9 +909,9 @@ async function stand(){
   else{S.chips+=S.bet;showResult('push','Push','Same hand: your bet is returned.')}
   setMsg('Place your bet and roll again','');
   const bs=tab().bets;if(S.bet>S.chips)S.bet=[...bs].reverse().find(v=>v<=S.chips)||bs[0];
-  save();phase='bet';busy=false;render();
+  save();phase='over';busy=false;setDots(0);render();
 }
-function clearTable(){hideResult();P=[];B=[];hideDice('p');hideDice('h');$('pHand').textContent='—';$('hHand').textContent='—';focus('all')}
+function clearTable(){setDots(0);hideResult();P=[];B=[];hideDice('p');hideDice('h');$('pHand').textContent='';$('hHand').textContent='';focus('all')}
 
 document.addEventListener('click',ev=>{
   if(ev.target.closest('[data-back]')){if(sheetParent)openSheet(sheetParent);else closeSheet();return}
@@ -869,7 +921,8 @@ document.addEventListener('click',ev=>{
   if(t.id!=='reset'&&resetArmed){resetArmed=false;renderSheet()}
   if(!t.dataset.s&&armed){armed=null;renderSheet()}
   if(t.id==='snd'){S.mute=!S.mute;store.set('state',S);renderSheet();if(!S.mute)clack(.5,true);return}
-  if(t.id==='shake'){if(shakeOn){window.removeEventListener('devicemotion',onMotion);shakeOn=false;S.shake=false;shakeMsg='';store.set('state',S);renderSheet();updateShakeHint()}else enableShake();return}
+  if(t.id==='tilt'){if(S.tilt&&motionOn){S.tilt=false;store.set('state',S);renderSheet()}else enableTilt();return}
+  if(t.id==='shake'){if(shakeOn){shakeOn=false;S.shake=false;shakeMsg='';store.set('state',S);renderSheet();updateShakeHint()}else enableShake();return}
   if(t.dataset.b&&phase==='bet'){S.bet=+t.dataset.b;save();chipSnd();render();setMsg('Bet: '+fmt(S.bet)+' chips','Tap Roll.');return}
   if(t.dataset.t&&phase==='bet'){closeSheet();if(t.dataset.t===S.table)return;S.table=t.dataset.t;S.bet=tab().bets[0];save();clearTable();render();setMsg('Welcome to the '+tab().n,'Bets from '+fmt(tab().bets[0])+' to '+fmt(tab().bets[3])+' chips.');return}
   if(t.dataset.s){const x=SETS.find(s=>s.id===t.dataset.s);
@@ -878,8 +931,9 @@ document.addEventListener('click',ev=>{
     if(armed!==x.id){armed=x.id;renderSheet();return}
     S.chips-=x.price;S.owned.push(x.id);S.set=x.id;armed=null;save();setDiceMats();render();chipSnd();toast(x.n+' dice are yours!');setMsg('New dice: '+x.n,'Spent '+fmt(x.price)+' chips.');return}
   if(t.id==='roll')start();
-  else if(t.id==='reroll')reroll();
-  else if(t.id==='stand')stand();
+  else if(t.id==='reroll')playRound();
+  else if(t.id==='again'){phase='bet';clearTable();render()}
+  else if(t.id==='tomenu'){phase='bet';clearTable();render();openSheet('menu')}
   else if(t.id==='refill'){S.chips=500;S.table='osteria';S.bet=25;save();clearTable();render();setMsg('Chips refilled','Good luck!')}
   else if(t.id==='down'){S.table='osteria';S.bet=[100,50,25,10].find(v=>v<=S.chips)||10;save();clearTable();render();setMsg('Back at the Tavern','Win it back and move up.')}
   else if(t.id==='reset'){
@@ -892,36 +946,57 @@ document.addEventListener('keydown',e=>{
   if(phase==='bet')start();else if(phase==='hold')reroll();e.preventDefault()});
 
 /* shake to roll: the harder you shake, the harder you throw */
-let shakeOn=false,lastShake=0,hits=[],peak=0,motionSeen=false;
+let shakeOn=false,lastShake=0,hits=[],peak=0,motionSeen=false,motionOn=false,gSign=1;
+const grav=new THREE.Vector3(0,1,0);let gravSeen=false;
 function onMotion(e){
+  motionSeen=true;
+  const g=e.accelerationIncludingGravity;
+  if(g&&g.x!=null){
+    // il telefono è il tavolo: la luce viene sempre "dall'alto" del mondo, quindi dal verso opposto alla gravità
+    if(Math.abs(g.z)>2.5)gSign=g.z>0?1:-1;
+    grav.set(g.x*gSign,g.z*gSign,-g.y*gSign);gravSeen=true;
+  }
+  if(!shakeOn)return;
   let m=0;const a=e.acceleration;
   if(a&&a.x!=null)m=Math.hypot(a.x,a.y,a.z);
-  else{const g=e.accelerationIncludingGravity;if(!g||g.x==null)return;m=Math.abs(Math.hypot(g.x,g.y,g.z)-9.81)}
-  motionSeen=true;const now=Date.now();
+  else{if(!g||g.x==null)return;m=Math.abs(Math.hypot(g.x,g.y,g.z)-9.81)}
+  const now=Date.now();
   if(m>10){hits.push(now);if(m>peak)peak=m}
   hits=hits.filter(t=>now-t<700);if(!hits.length)peak=0;
   if(hits.length>=3&&now-lastShake>1500&&!busy){lastShake=now;hits=[];const s=Math.max(.8,Math.min(1.45,peak/22));peak=0;
-    if(sheetNow)closeSheet();
-    if(phase==='bet'&&S.chips>=tab().bets[0]&&S.bet<=S.chips)start(s);else if(phase==='hold')reroll(s)}
+    if(sheetNow)closeSheet();if(phase==='bet'||phase==='hold')playRound(s)}
 }
-async function enableShake(){
-  try{
-    if(typeof DeviceMotionEvent==='undefined'){shakeMsg='This device has no motion sensor';renderSheet();return}
-    if(typeof DeviceMotionEvent.requestPermission==='function'){const r=await DeviceMotionEvent.requestPermission();if(r!=='granted'){shakeMsg='Permission denied: try again or use the buttons';renderSheet();return}}
-    window.addEventListener('devicemotion',onMotion);shakeOn=true;S.shake=true;shakeMsg='';store.set('state',S);renderSheet();updateShakeHint();
-    setTimeout(()=>{if(shakeOn&&!motionSeen){shakeMsg='The phone is not sending motion data. Check that motion access is allowed for websites in iPhone Settings.';renderSheet()}},2500);
-  }catch(e){shakeMsg='Motion sensor not available here';renderSheet()}
+async function ensureMotion(){
+  if(motionOn)return true;
+  if(typeof DeviceMotionEvent==='undefined'){shakeMsg='This device has no motion sensor';renderSheet();return false}
+  try{if(typeof DeviceMotionEvent.requestPermission==='function'){const r=await DeviceMotionEvent.requestPermission();if(r!=='granted'){shakeMsg='Permission denied: remove the app from the Home Screen and add it again to be asked again';renderSheet();return false}}}
+  catch(e){shakeMsg='Motion sensor not available here';renderSheet();return false}
+  window.addEventListener('devicemotion',onMotion);motionOn=true;
+  setTimeout(()=>{if(!motionSeen){shakeMsg='The phone is not sending motion data. Check that motion access is allowed for websites in iPhone Settings.';renderSheet()}},2500);
+  return true;
 }
-if(S.shake){document.addEventListener('click',function once(ev){document.removeEventListener('click',once,true);if(!shakeOn&&!ev.target.closest('#shake'))enableShake()},true)}
+async function enableShake(){if(await ensureMotion()){shakeOn=true;S.shake=true;shakeMsg='';store.set('state',S);renderSheet();updateShakeHint()}}
+async function enableTilt(){if(await ensureMotion()){S.tilt=true;store.set('state',S);renderSheet()}}
+if(S.tilt===undefined)S.tilt=true;
+// all'avvio: su iPhone una placca chiede il permesso con un tocco deliberato; dove non serve permesso si attiva da solo
+function askMotion(){
+  if(!(S.shake||S.tilt)||typeof DeviceMotionEvent==='undefined')return;
+  if(typeof DeviceMotionEvent.requestPermission!=='function'){ensureMotion().then(ok=>{if(ok&&S.shake){shakeOn=true;updateShakeHint()}});return}
+  $('perm').hidden=false;
+}
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('#permOk,#permNo');if(!t)return;ev.stopPropagation();$('perm').hidden=true;
+  if(t.id==='permOk')ensureMotion().then(ok=>{if(ok&&S.shake){shakeOn=true;updateShakeHint()};renderSheet()});
+},true);
 
 /* start: wait for the face font, then go */
 (async()=>{
   try{await Promise.race([document.fonts.load(`400 100px ${FONT}`),wait(2500)])}catch(e){}
   Object.keys(matCache).forEach(k=>{matCache[k].forEach(m=>{m.map.dispose();m.dispose()});delete matCache[k]});Object.keys(thumbs).forEach(k=>delete thumbs[k]);
   fitCamera();sceneNow='';setDiceMats();checkUnlocks();store.set('state',S);render();
-  $('loading').remove();window.__ok=true;requestAnimationFrame(t=>{last=t;loop(t)});
+  $('loading').remove();window.__ok=true;askMotion();requestAnimationFrame(t=>{last=t;loop(t)});
 })();
-window.__game={get phase(){return phase},get busy(){return busy},dice,camera,start,reroll,stand,toTray,toTable};
+window.__game={get phase(){return phase},get busy(){return busy},dice,camera,start,reroll,finish,toTray,toTable};
 
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
