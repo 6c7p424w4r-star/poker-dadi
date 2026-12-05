@@ -20,7 +20,7 @@
  setH();addEventListener('resize',setH);addEventListener('orientationchange',function(){setTimeout(setH,300)});addEventListener('pageshow',setH)})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Shippori+Mincho+B1:wght@700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a card room that gets more luxurious as you climb
    IDEA: the table is the whole screen; everything else lives one tap away
@@ -35,10 +35,10 @@ html,body{margin:0;height:var(--appH,100%);overflow:hidden;color:var(--ink);font
 body{background:var(--bg,#1f1209)}
 button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-body[data-scene=osteria]{--bg:#1f1209;--panel:#4a2a15;--trim:#9a6236;--stitch:transparent}
-body[data-scene=riviera]{--bg:#141a38;--panel:#7a5233;--trim:#e9d3ad;--stitch:transparent}
-body[data-scene=grancasino]{--bg:#16040a;--panel:#4a0f1c;--trim:#d4a640;--stitch:#d4a64066}
-body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:#ffe08a55}
+body[data-scene=osteria]{--bg:#1c2a18;--panel:#4a3a1e;--trim:#c9a85a;--stitch:transparent}
+body[data-scene=riviera]{--bg:#2a2a28;--panel:#3a2f25;--trim:#a39c8e;--stitch:transparent}
+body[data-scene=grancasino]{--bg:#2a0a0a;--panel:#1c1212;--trim:#d4a640;--stitch:#d4a64066}
+body[data-scene=imperiale]{--bg:#0a0f24;--panel:#1e1610;--trim:#e8d9a8;--stitch:#e8d9a855}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -62,6 +62,17 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
 .stars i{position:absolute;border-radius:50%;background:#fff6d8;animation:tw 3s ease-in-out infinite alternate}
 @keyframes tw{from{opacity:.15}to{opacity:1}}
 .moon{left:6%;top:12%;width:46px;height:46px;border-radius:50%;opacity:.8;background:radial-gradient(circle at 35% 35%,#fffbe8,#e9dcae 60%,#c9b77a);box-shadow:0 0 50px #ffeebb55}
+.mist{inset:0}.mist.g{background:radial-gradient(ellipse 90% 60% at 50% 30%,#a8c49055,transparent 70%),linear-gradient(#2e4a2a,#162414)}
+.stalk{position:absolute;top:-5%;bottom:-5%;background:repeating-linear-gradient(180deg,#4d7a3a 0 120px,#2e4a22 120px 126px,#5f8f48 126px 130px),linear-gradient(90deg,#00000055,transparent 40%,#ffffff22 60%,#00000055);background-blend-mode:multiply;border-radius:6px}
+.mist.s{background:radial-gradient(ellipse 100% 50% at 50% 20%,#f0ece055,transparent 70%),linear-gradient(#6d6a62,#2e2c28)}
+.hill{left:-10%;right:-10%;height:30%;border-radius:50% 50% 0 0}.hill.h1{bottom:0;background:#3c3a33;height:26%}.hill.h2{bottom:0;left:30%;background:#4a473f;height:18%}
+.mist.r{background:radial-gradient(ellipse 80% 50% at 50% 25%,#ffb8a855,transparent 70%),linear-gradient(#7a2a2a,#2a0a0a)}
+.sun2{left:50%;top:12%;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:radial-gradient(#ffdcc0,#e8604a 70%);opacity:.6}
+.petal{position:absolute;top:-6%;width:10px;height:7px;border-radius:70% 0 70% 0;background:#ffc4d0;opacity:.85;animation:petal linear infinite}
+@keyframes petal{to{transform:translate(-40px,110vh) rotate(540deg)}}
+.mist.n{background:radial-gradient(ellipse 70% 40% at 70% 12%,#3a4a8a66,transparent 70%),linear-gradient(#141c3e,#05081a)}
+.bigmoon{right:8%;top:7%;width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fffbea,#efe3b8 60%,#c9b97a);box-shadow:0 0 70px 10px #fff1c044}
+.lantern{width:26px;height:38px;border-radius:12px;background:radial-gradient(#ffd27a,#e0682a 70%);box-shadow:0 0 40px 10px #ff9a3a55}.lantern.l1{left:6%;top:30%}.lantern.l2{right:5%;top:46%}
 .aurora{inset:0;background:radial-gradient(ellipse 80% 40% at 50% 0,#7b5cff33,transparent),radial-gradient(ellipse 60% 30% at 20% 30%,#ffd56a1c,transparent)}
 
 .app{position:fixed;top:0;left:0;right:0;height:var(--appH,100dvh);z-index:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
@@ -127,6 +138,9 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
  background:var(--noise),linear-gradient(#ffffff26,#ffffff00 50%),linear-gradient(#6b3d1f,#3a1f0d);box-shadow:inset 0 1px 0 #ffffff33,0 3px 0 #1a0d05,0 5px 8px #0008;transition:transform .08s}
 .pb.alt{color:#2b1a0a;text-shadow:0 1px 0 #fff;border-color:#7a6a4a;background:linear-gradient(#ffffff90,#ffffff20 50%),linear-gradient(#fffaf0,#d9caa8);box-shadow:inset 0 1px 0 #fff,0 3px 0 #7a6a4a,0 5px 8px #0008}
 .pb:active{transform:translateY(3px)}
+.holdall{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;min-width:170px;min-height:54px;font-size:19px;animation:fade .2s}
+.holdall:active{transform:translate(-50%,calc(-50% + 3px))}
+.holdall[hidden]{display:none}
 .perm{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#000b;padding:20px;animation:fade .25s}
 .perm[hidden]{display:none}
 .pp{width:min(100%,340px);text-align:center;padding:20px 18px 16px;border-radius:18px;
@@ -176,6 +190,7 @@ body[data-scene=imperiale]{--bg:#0c061c;--panel:#2a1c4d;--trim:#ffe08a;--stitch:
     <div class="result" id="result" role="status"><b id="rT"></b><span id="rS"></span><div class="ra"><button class="pb" id="again">Play again</button><button class="pb alt" id="tomenu">Main menu</button></div></div>
     <button class="rr" id="reroll" aria-label="Roll"><span>Roll</span></button>
     <b class="hres dres" id="hHand"></b>
+    <button class="pb holdall" id="holdall" hidden>Hold All</button>
     <div class="banner" id="banner"></div>
     <div class="loading" id="loading">Setting up the table…</div>
   </div>
@@ -279,6 +294,36 @@ td{padding:7px 2px;border-bottom:1px solid #ffffff18;font-size:14px}td:last-chil
 /* avvisi: biglietto di carta */
 .toast{background:linear-gradient(#fbf3df,#eadcb9)!important;color:#2b1a0a!important;border:1px solid #8a6526;box-shadow:0 2px 0 #5e400c,0 10px 24px #000b!important}
 
+/* ===== tema Zen: lacca vermiglio e oro, carta washi, sigillo rosso, gettoni di legno ===== */
+:root{--washi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)'/%3E%3C/svg%3E")}
+h1,h2,.shHead b,.result b,.pp b,.hl b,.msg{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",Georgia,serif!important;letter-spacing:.02em}
+.nb{background:linear-gradient(#ffffff40,#ffffff08 45%,transparent 55%),linear-gradient(#d23a22,#8e1a0e)!important;color:#f3d27a!important;border:1px solid #4a0a04!important;text-shadow:0 1px 1px #0009!important;
+ box-shadow:inset 0 1px 0 #ffffff70,inset 0 -2px 4px #0005,0 3px 0 #4a0a04,0 5px 8px #000a!important}
+.nb svg{stroke:#f3d27a!important}
+.result{background:var(--washi),linear-gradient(#fbf6e9,#efe5cc)!important;border:1px solid #b8a274!important;border-radius:6px!important;
+ box-shadow:inset 0 0 0 6px #fbf6e9,inset 0 0 0 7px #c9b48a,0 0 0 4px #0006,0 18px 40px #000c!important}
+.result b{color:#1a1410!important;text-shadow:none!important;font-weight:800}.result span{color:#4a3c2a!important}
+.result.lose b{color:#1a1410!important}
+.result::after{content:"禅";position:absolute;right:-10px;top:-12px;width:30px;height:30px;line-height:30px;border-radius:5px;font:800 19px "Shippori Mincho B1",serif;color:#fbe9d6;background:#b3201a;transform:rotate(-6deg);box-shadow:inset 0 0 0 2px #fbe9d6,0 0 0 1px #b3201a;opacity:.92}
+.result .pb{background:linear-gradient(#ffffff40,transparent 50%),linear-gradient(#c53a22,#8a180c)!important;color:#f6dc8a!important;border:1px solid #4a0a04!important}
+.result .pb.alt{background:linear-gradient(#ffffff30,transparent 50%),linear-gradient(#2a221c,#0f0b08)!important;color:#e8d09a!important;border-color:#000!important}
+.chip{background:radial-gradient(circle at 34% 28%,#ffffff40,transparent 46%),radial-gradient(circle,#d8b880 0 40%,#6a4424 41% 44%,var(--c) 45% 60%,#3a2412 61% 63%,transparent 64%),repeating-linear-gradient(35deg,#b8874e 0 3px,#a0723e 3px 6px)!important}
+.shBody .card{background:var(--washi),linear-gradient(#fbf6e9,#ece0c2)!important;border:1px solid #b8a274!important;box-shadow:0 2px 0 #7a6440,0 5px 10px #0009!important}
+.shBody .card[aria-pressed=true]{border-color:#b3201a!important;box-shadow:0 0 0 3px #c53a22,0 2px 0 #7a6440!important}
+.shBody .card .sw{background:linear-gradient(#d23a22,#8e1a0e)!important;color:#f3d27a!important;border-color:#4a0a04!important}
+.pp{background:var(--washi),linear-gradient(#fbf6e9,#efe5cc)!important}
+.toast{background:var(--washi),linear-gradient(#fbf6e9,#efe5cc)!important}
+.hl{background:linear-gradient(#2a221c,#120d0a)!important;color:#d8c08a!important;border:1px solid #000!important;text-shadow:none!important}.hl b{color:#f3d27a!important}
+
+.lk{flex:none;width:44px;height:44px;border-radius:9px;display:grid;place-items:center;font:800 9px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e8d09a;
+ background:repeating-linear-gradient(90deg,#3a2614 0 3px,#2c1c0e 3px 6px);box-shadow:inset 0 2px 5px #000c,0 1px 0 #fff4;border:1px solid #1a0d05}
+.gemc{cursor:default}.gemc small{display:block}
+.gem{flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:repeating-linear-gradient(90deg,#6a4424 0 4px,#5a381c 4px 8px);box-shadow:inset 0 2px 6px #000b,0 2px 0 #3a2410;border:1px solid #2a1808}
+.gem i{width:34px;height:30px;border-radius:var(--rad);background:radial-gradient(circle at 50% 55%,#2a1e14,#120c08);box-shadow:inset 0 3px 6px #000,0 0 0 3px #c9a85a,0 0 0 4px #6a4a1a}
+.gem.round i,.gem.square i{width:30px;height:30px}
+.gem.lit i{background:radial-gradient(circle at 34% 28%,#fff 0 6%,transparent 22%),radial-gradient(circle at 50% 60%,var(--g1),var(--g2) 45%,var(--g3) 100%);box-shadow:inset 0 -3px 6px #0006,inset 0 2px 3px #fff8,0 0 0 3px #e8c860,0 0 0 4px #7a5a1a,0 0 12px var(--g2)}
+.gemc.has b{color:#7a1a0e}
+
 </style>
 <div class="perm" id="perm" hidden>
   <div class="pp" role="dialog" aria-modal="true" aria-labelledby="ppT">
@@ -304,39 +349,38 @@ import * as CANNON from './cannon-es.js';
 const F=['9','10','J','Q','K','A'];
 const H=[['Nothing',1],['Pair',1],['Two Pair',1],['Three of a Kind',1],['Full House',2],['Straight',3],['Four of a Kind',4],['Five of a Kind',8]];
 const T=[
- {id:'osteria',n:'Tavern',need:0,bets:[10,25,50,100]},
- {id:'riviera',n:'Riviera',need:1000,bets:[50,100,250,500]},
- {id:'grancasino',n:'Grand Casino',need:5000,bets:[250,500,1000,2500]},
- {id:'imperiale',n:'Imperial Hall',need:25000,bets:[1000,2500,5000,10000]}];
+ {id:'osteria',n:'Bamboo Grove',need:0,bets:[10,25,50,100]},
+ {id:'riviera',n:'Stone Garden',need:1000,bets:[50,100,250,500]},
+ {id:'grancasino',n:'Sakura Temple',need:5000,bets:[250,500,1000,2500]},
+ {id:'imperiale',n:'Moon Pagoda',need:25000,bets:[1000,2500,5000,10000]}];
 const ROOM={
- osteria:{felt:['#16764a','#073a24'],wood:'#6b3d1f',trim:'#9a6236',trimMetal:0,key:0xffdcae,hemi:[0xfff0d8,0x3a2414],lamp:0xffb860,lampI:14},
- riviera:{felt:['#1f70b8','#0a2e5a'],wood:'#a8744a',trim:'#e9d3ad',trimMetal:0,key:0xffc59a,hemi:[0xd8d8ff,0x2a1a30],lamp:0xff9a5a,lampI:8},
- grancasino:{felt:['#a62040','#4a0a18'],wood:'#1d1418',trim:'#d4a640',trimMetal:.9,key:0xffe6b8,hemi:[0xffe0d0,0x2a0a10],lamp:0xffd27a,lampI:12},
- imperiale:{felt:['#5a3da0','#1f1240'],wood:'#a77b25',trim:'#ffe08a',trimMetal:.95,key:0xd6e0ff,hemi:[0xcfd8ff,0x1a1036],lamp:0xb9a8ff,lampI:10}};
+ osteria:{felt:['#e2c47e','#9a7a3a'],wood:'#5a3a1a',trim:'#c9a85a',trimMetal:0,key:0xfff0d0,hemi:[0xf4f0d8,0x3a3018],lamp:0xffd88a,lampI:8,rough:0.55,coat:0.2,sheen:0,tone:'rgba(70,90,40,.35)',acc:'rgba(60,80,30,.5)'},
+ riviera:{felt:['#e8d5ad','#cdb586'],wood:'#3a2e26',trim:'#8d877c',trimMetal:0,key:0xfff4e8,hemi:[0xeae8e0,0x2a2620],lamp:0xffe2b8,lampI:6,rough:0.7,coat:0,sheen:0,tone:'rgba(60,40,20,.3)',acc:'rgba(30,22,14,.6)'},
+ grancasino:{felt:['#a4382a','#6e1e16'],wood:'#1c0e0a',trim:'#d4a640',trimMetal:.9,key:0xffe8c8,hemi:[0xffe4d8,0x2a0a08],lamp:0xffcf8a,lampI:10,rough:0.3,coat:0.8,sheen:0,tone:'rgba(40,0,0,.35)',acc:'rgba(235,195,100,.55)'},
+ imperiale:{felt:['#2e3346','#1a1d2a'],wood:'#4a2e1a',trim:'#e8d9a8',trimMetal:.8,key:0xdfe6ff,hemi:[0xcfd8ff,0x141030],lamp:0xb8c4ff,lampI:9,rough:0.4,coat:0.4,sheen:0,tone:'rgba(232,217,168,.32)',acc:'rgba(240,226,180,.55)'}};
 const SUITCOL=['#1d1d1d','#c2262e','#c2262e','#1d1d1d','#c2262e','#1d1d1d'];
 const SETS=[
- {id:'classico',n:'Ivory',price:0,mode:'letter',bg:['#fffdf6','#e6d9bd'],ink:['#1d1d1d','#c2262e','#1f6fb8','#1d7a43','#c2262e','#1d1d1d'],rough:.38,phys:{clearcoat:.6,clearcoatRoughness:.22,sheen:.3,sheenRoughness:.5,sheenColor:new THREE.Color(0xfff4dc)}},
- {id:'punti',n:'Classic Pips',price:300,mode:'pips',bg:['#ffffff','#e0e0e0'],ink:['#c2262e','#161616','#161616','#161616','#161616','#161616'],rough:.35},
- {id:'carte',n:'Card Suits',price:800,mode:'suit',bg:['#fffdf6','#ebe1cb'],ink:SUITCOL,rough:.42},
- {id:'smeraldo',n:'Emerald',price:1500,mode:'letter',bg:['#46d692','#0f6b41'],ink:'#ffffff',rough:.22},
- {id:'giada',n:'Jade Marble',price:2500,mode:'letter',bg:['#6fd0a2','#1f7a52'],ink:'#06301c',veins:true,marble:true,vein:'rgba(225,255,238,.7)',rough:.12,phys:{clearcoat:1,clearcoatRoughness:.08}},
- {id:'ossidiana',n:'Obsidian',price:3000,mode:'letter',bg:['#44444e','#0f0f13'],ink:'#f2c14e',rough:.15,phys:{clearcoat:1,clearcoatRoughness:.05}},
- {id:'rubino',n:'Ruby',price:6000,mode:'suit',bg:['#ff6070','#8e0c1e'],ink:'#ffffff',rough:.15,phys:{clearcoat:1,clearcoatRoughness:.06}},
- {id:'perla',n:'Pearl',price:8000,mode:'letter',bg:['#fffaf4','#ebe1ee'],ink:'#5b4a7d',rough:.22,phys:{iridescence:1,iridescenceIOR:1.35,iridescenceThicknessRange:[220,620],clearcoat:1,clearcoatRoughness:.1,sheen:.7,sheenRoughness:.4,sheenColor:new THREE.Color(0xffe6f2)}},
- {id:'marmo',n:'Marble',price:12000,mode:'letter',bg:['#ffffff','#dedad2'],ink:'#262626',veins:true,marble:true,vein:'rgba(80,80,90,.75)',rough:.18,phys:{clearcoat:1,clearcoatRoughness:.1}},
- {id:'neon',n:'Neon',price:20000,mode:'letter',bg:['#24123e','#0d0619'],ink:['#33aaff','#ff33cc','#33ffcc','#ffff44','#ff33cc','#33aaff'],glow:true,rough:.5,emis:.9},
- {id:'cristallo',n:'Crystal',price:25000,mode:'letter',bg:['#f1faff','#d3ecff'],ink:'#0d3b66',rough:.04,bump:1.5,phys:{transmission:.88,thickness:.75,ior:1.5,clearcoat:1,clearcoatRoughness:.03,attenuationColor:new THREE.Color(0x9fd8ff),attenuationDistance:2.2}},
- {id:'oro',n:'Solid Gold',price:40000,mode:'letter',bg:['#ffe896','#b9851a'],ink:'#3a2306',engrave:true,rough:.28,metal:.85}];
+ {id:'classico',n:'Hinoki',price:0,mode:'wood',wood:'grain',seed:3,bg:['#f2dfb8','#d9bf8e'],dark:'120,80,30',ink:['#1b1410','#a8231b','#1b1410','#1b1410','#a8231b','#1b1410'],rough:.55},
+ {id:'bambu',n:'Bamboo',price:300,mode:'wood',wood:'bamboo',seed:5,bg:['#e8cf86','#c9a85a'],ink:'#2a1d0a',rough:.4,phys:{clearcoat:.4,clearcoatRoughness:.3}},
+ {id:'ciliegio',n:'Cherry Wood',price:800,mode:'wood',wood:'rings',seed:7,bg:['#c9825a','#9a5236'],dark:'70,25,10',ink:'#f6e6cc',rough:.45},
+ {id:'teak',n:'Teak',price:1500,mode:'wood',wood:'rings',seed:11,bg:['#c99a5a','#8f6530'],dark:'60,35,10',ink:'#241608',rough:.42,phys:{clearcoat:.3,clearcoatRoughness:.35}},
+ {id:'noce',n:'Walnut',price:2500,mode:'wood',wood:'grain',seed:13,bg:['#7a5234','#4a2e1a'],dark:'25,12,4',ink:'#f2dfb8',rough:.4,phys:{clearcoat:.4,clearcoatRoughness:.3}},
+ {id:'cedro',n:'Burnt Cedar',price:3000,mode:'wood',wood:'charred',seed:17,bg:['#2a2420','#0f0c0a'],ink:'#e8b85a',rough:.8},
+ {id:'lacca',n:'Red Lacquer',price:6000,mode:'wood',wood:'lacquer',seed:19,bg:['#c42a20','#7a1410'],ink:'#f0c860',rough:.12,phys:{clearcoat:1,clearcoatRoughness:.05}},
+ {id:'makie',n:'Black Lacquer & Gold',price:12000,mode:'wood',wood:'lacquer',flecks:140,seed:23,bg:['#26221f','#070605'],ink:'#e8c05a',inkGlow:true,rough:.1,phys:{clearcoat:1,clearcoatRoughness:.04}},
+ {id:'ebano',n:'Ebony',price:20000,mode:'wood',wood:'grain',seed:29,bg:['#2e2622','#100c0a'],dark:'0,0,0',ink:'#d8dde0',rough:.28,phys:{clearcoat:.8,clearcoatRoughness:.1}},
+ {id:'kintsugi',n:'Kintsugi Burl',price:40000,mode:'wood',wood:'burl',kintsugi:true,seed:31,bg:['#a87444','#6e4422'],dark:'50,25,8',ink:'#e8c05a',inkGlow:true,rough:.35,phys:{clearcoat:.7,clearcoatRoughness:.15}}];
 const PIPS=[[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
 const SUITS=['club','diamond','heart','spade','heart','spade'];
 const COLS=['#2b6cb0','#2f855a','#c53030','#1a1a1a'];
-const FONT='"Alfa Slab One", Georgia, serif';
+const FONT='"Shippori Mincho B1", "Hiragino Mincho ProN", Georgia, serif';
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('pdadi_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pdadi_'+k,JSON.stringify(v))}catch(e){}}};
 const fmt=n=>n.toLocaleString('en-US');
-const fresh=()=>({chips:500,best:500,bet:25,table:'osteria',set:'classico',owned:['classico'],wins:0,hands:0,streak:0,maxStreak:0,seenT:['osteria'],shake:false,mute:false});
+const fresh=()=>({gems:[],roomWins:{},losing:0,music:true,chips:500,best:500,bet:25,table:'osteria',set:'classico',owned:['classico'],wins:0,hands:0,streak:0,maxStreak:0,seenT:['osteria'],shake:false,mute:false});
 let S=Object.assign(fresh(),store.get('state',{}));
 if(!Array.isArray(S.owned))S.owned=['classico'];
+S.owned=S.owned.filter(id=>SETS.some(x=>x.id===id));if(!S.owned.includes('classico'))S.owned.unshift('classico');if(!SETS.some(x=>x.id===S.set))S.set='classico';if(S.music===undefined)S.music=true;if(!Array.isArray(S.gems))S.gems=[];
 const owns=id=>S.owned.includes(id)||(SETS.find(x=>x.id===id)||{}).price===0;
 if(!SETS.some(x=>x.id===S.set)||!owns(S.set))S.set='classico';
 let P=[],B=[],phase='bet',busy=false,armed=null;
@@ -355,7 +399,8 @@ function cmp(a,b){for(let i=0;i<a.key.length;i++){if(a.key[i]!==b.key[i])return 
 
 /* ================= SOUND (synthesized) ================= */
 let AC=null,noiseBuf=null;
-function audio(){if(S.mute)return null;if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate*.25;noiseBuf=AC.createBuffer(1,n,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function ctx(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate*.25;noiseBuf=AC.createBuffer(1,n,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function audio(){if(S.mute)return null;return ctx()}
 document.addEventListener('pointerdown',()=>audio(),{once:false,passive:true});
 function clack(vol,wood){const a=audio();if(!a)return;const t=a.currentTime,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();
   s.buffer=noiseBuf;f.type='bandpass';f.frequency.value=(wood?2600:1500)+Math.random()*900;f.Q.value=wood?5:2.5;
@@ -367,6 +412,86 @@ function chipSnd(){[0,.06].forEach(d=>{const a=audio();if(!a)return;setTimeout((
 function winSnd(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.35,'triangle',.22))}
 function loseSnd(){const a=audio();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(330,t);o.frequency.exponentialRampToValueAtTime(190,t+.4);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.55)}
 function fanfare(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.08,.5,'triangle',.22));[523,659,784].forEach(f=>tone(f,.45,1.2,'sawtooth',.05));tone(1047,.45,1.3,'triangle',.18)}
+
+/* ================= MUSICA ZEN (generata dal gioco, originale) ================= */
+// Ogni sala ha la sua scala pentatonica giapponese e i suoi strumenti sintetizzati.
+const SCALES={yo:[0,2,5,7,9],in:[0,1,5,7,8],hira:[0,2,3,7,8],kumoi:[0,2,3,7,9]};
+const MUS={
+  osteria:   {root:62,scale:'yo',   gap:1.0,voices:{koto:.9,shaku:.7,chime:.35}},          // Bamboo Grove: flauto e koto, leggero
+  riviera:   {root:55,scale:'kumoi',gap:1.5,voices:{bowl:.9,chime:.5,drone:.5,koto:.25}},  // Stone Garden: campane e silenzi
+  grancasino:{root:64,scale:'in',   gap:.8, voices:{koto:1,koto2:.6,bell:.35}},             // Sakura Temple: arpeggi di koto
+  imperiale: {root:50,scale:'hira', gap:1.3,voices:{drone:.7,bell:.6,shaku:.5,taiko:.4}}    // Moon Pagoda: notte, gong e tamburo
+};
+let musOn=false,musBus=null,musVerb=null,musTimer=null,musNext={},musIdx={};
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function musNote(p,oct=0){const sc=SCALES[p.scale];let i=musIdx[p.scale]??5;i=Math.max(0,Math.min(sc.length*2-1,i+Math.round((Math.random()-.5)*4)));musIdx[p.scale]=i;
+  return mtof(p.root+12*oct+sc[i%sc.length]+12*Math.floor(i/sc.length))}
+function musSetup(){
+  const a=ctx();if(!a||musBus)return a;
+  musBus=a.createGain();musBus.gain.value=0;musBus.connect(a.destination);
+  // riverbero: risposta all'impulso generata (stanza ampia, coda lunga)
+  musVerb=a.createConvolver();const len=a.sampleRate*3.2,ir=a.createBuffer(2,len,a.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+  musVerb.buffer=ir;const wet=a.createGain();wet.gain.value=.55;musVerb.connect(wet);wet.connect(musBus);
+  return a;
+}
+function out(a,node,dry=.6){const g=a.createGain();g.gain.value=dry;node.connect(g);g.connect(musBus);node.connect(musVerb)}
+function envGain(a,t,att,peak,dec){const g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0008,t+att+dec);return g}
+const V={
+  koto(a,t,p,vol,high){const f=musNote(p,high?1:0),o=a.createOscillator(),o2=a.createOscillator(),lp=a.createBiquadFilter(),g=envGain(a,t,.004,.16*vol,1.9);
+    o.type='triangle';o.frequency.setValueAtTime(f*1.006,t);o.frequency.exponentialRampToValueAtTime(f,t+.06);o2.type='sine';o2.frequency.value=f*2;
+    const g2=a.createGain();g2.gain.value=.25;lp.type='lowpass';lp.frequency.setValueAtTime(3200,t);lp.frequency.exponentialRampToValueAtTime(700,t+1.2);
+    o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);out(a,g);o.start(t);o2.start(t);o.stop(t+2.2);o2.stop(t+2.2)},
+  koto2(a,t,p,vol){V.koto(a,t,p,vol*.8,true)},
+  shaku(a,t,p,vol){const f=musNote(p,-1)*2,dur=2.2+Math.random()*2.5,o=a.createOscillator(),lfo=a.createOscillator(),lg=a.createGain(),g=a.createGain();
+    o.type='sine';o.frequency.value=f;lfo.frequency.value=4.8;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.012,t+dur*.6);lfo.connect(lg);lg.connect(o.frequency);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09*vol,t+.45);g.gain.setValueAtTime(.09*vol,t+dur-.5);g.gain.linearRampToValueAtTime(0,t+dur);
+    const n=a.createBufferSource();n.buffer=noiseBuf;n.loop=true;const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*1.5;bp.Q.value=1.2;const ng=a.createGain();ng.gain.value=.35;
+    n.connect(bp);bp.connect(ng);ng.connect(g);o.connect(g);out(a,g,.5);o.start(t);lfo.start(t);n.start(t);o.stop(t+dur+.1);lfo.stop(t+dur+.1);n.stop(t+dur+.1)},
+  bowl(a,t,p,vol){const f=musNote(p,-1);[[1,.1],[2.76,.05],[5.4,.025],[8.9,.012]].forEach(([m,amp],k)=>{const o=a.createOscillator(),o2=a.createOscillator(),g=envGain(a,t,.02,amp*vol,7-k);
+    o.frequency.value=f*m;o2.frequency.value=f*m+.6;o.connect(g);o2.connect(g);out(a,g,.5);o.start(t);o2.start(t);o.stop(t+8);o2.stop(t+8)})},
+  bell(a,t,p,vol){const f=mtof(p.root-12);[[.5,.12],[1,.09],[1.19,.05],[1.56,.04],[2,.03],[2.74,.02]].forEach(([m,amp],k)=>{const o=a.createOscillator(),g=envGain(a,t,.005,amp*vol,8-k);
+    o.frequency.value=f*m;o.connect(g);out(a,g,.45);o.start(t);o.stop(t+9)})},
+  chime(a,t,p,vol){const f=musNote(p,2),o=a.createOscillator(),g=envGain(a,t,.002,.05*vol,2.8);o.type='sine';o.frequency.value=f;o.connect(g);out(a,g,.4);o.start(t);o.stop(t+3)},
+  drone(a,t,p,vol){[[p.root-24,0],[p.root-17,.4]].forEach(([m,dt])=>{const o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),f=mtof(m);
+    o.frequency.value=f;o2.frequency.value=f*1.003;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05*vol,t+5);g.gain.linearRampToValueAtTime(0,t+14);
+    o.connect(g);o2.connect(g);out(a,g,.7);o.start(t+dt);o2.start(t+dt);o.stop(t+14.5);o2.stop(t+14.5)})},
+  taiko(a,t,p,vol){[0,.32].forEach((d,k)=>{const tt=t+d,o=a.createOscillator(),g=envGain(a,tt,.003,(k?.1:.14)*vol,.7);o.frequency.setValueAtTime(82,tt);o.frequency.exponentialRampToValueAtTime(48,tt+.35);o.connect(g);out(a,g,.8);o.start(tt);o.stop(tt+.8)})}
+};
+// intervalli tra un evento e l'altro per ogni strumento (secondi), con frasi e pause
+const GAP={koto:()=>Math.random()<.25?3+Math.random()*4:.35+Math.random()*.6,koto2:()=>Math.random()<.3?4+Math.random()*4:.5+Math.random()*.8,shaku:()=>5+Math.random()*6,
+  bowl:()=>6+Math.random()*7,bell:()=>11+Math.random()*10,chime:()=>4+Math.random()*8,drone:()=>12,taiko:()=>7+Math.random()*7};
+function musTick(){const a=ctx();if(!a||!musOn)return;const p=MUS[tab().id]||MUS.osteria,now=a.currentTime;
+  for(const v in p.voices){if(musNext[v]==null||musNext[v]<now-2)musNext[v]=now+.5+Math.random()*3;
+    if(musNext[v]<now+.4){try{V[v](a,Math.max(now+.02,musNext[v]),p,p.voices[v])}catch(e){}musNext[v]+=GAP[v]()*p.gap}}
+  for(const v in musNext)if(!(v in p.voices))delete musNext[v];}
+function startMusic(){if(musOn||!S.music)return;const a=musSetup();if(!a)return;musOn=true;musNext={};
+  musBus.gain.cancelScheduledValues(a.currentTime);musBus.gain.setValueAtTime(musBus.gain.value,a.currentTime);musBus.gain.linearRampToValueAtTime(.9,a.currentTime+3);
+  musTimer=setInterval(musTick,250)}
+function stopMusic(){if(!musOn)return;musOn=false;clearInterval(musTimer);const a=ctx();if(a&&musBus){musBus.gain.cancelScheduledValues(a.currentTime);musBus.gain.setValueAtTime(musBus.gain.value,a.currentTime);musBus.gain.linearRampToValueAtTime(0,a.currentTime+1.5)}}
+document.addEventListener('pointerdown',()=>{if(S.music&&!musOn)startMusic()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
+
+/* ================= PIETRE PREZIOSE (traguardi) ================= */
+// c: colori della pietra [luce, corpo, ombra]; cut: forma dell'incastonatura
+const GEMS=[
+ {id:'jade',n:'Jade',d:'Win a hand with a Straight',r:250,c:['#c8f0c8','#3f9a5a','#0f3a1e'],cut:'oval',ok:x=>x.win&&x.pr===5},
+ {id:'amber',n:'Amber',d:'Win three hands in a row',r:200,c:['#ffe8a0','#e0901e','#6a3a06'],cut:'cab',ok:x=>x.win&&S.streak>=3},
+ {id:'coral',n:'Coral',d:'Win while holding Nothing',r:300,c:['#ffd0c0','#e8604a','#7a1e10'],cut:'round',ok:x=>x.win&&x.pr===0},
+ {id:'pearl',n:'Pearl',d:'Win with a Full House in the Stone Garden',r:500,c:['#ffffff','#e8e2d6','#9a9284'],cut:'round',ok:x=>x.win&&x.pr===4&&x.room==='riviera'},
+ {id:'garnet',n:'Garnet',d:'Win right after losing three hands in a row',r:400,c:['#ff9aa0','#a01a2a','#3a0410'],cut:'square',ok:x=>x.win&&x.lossesBefore>=3},
+ {id:'lapis',n:'Lapis',d:'Win at least one hand in every room',r:1000,c:['#a8b8ff','#2a3fa0','#0a1240'],cut:'cab',ok:x=>T.every(t=>(S.roomWins||{})[t.id])},
+ {id:'moonstone',n:'Moonstone',d:'Win with Four of a Kind at the Moon Pagoda',r:1500,c:['#ffffff','#c8d4f0','#6a7aa0'],cut:'oval',ok:x=>x.win&&x.pr===6&&x.room==='imperiale'},
+ {id:'sapphire',n:'Sapphire',d:'Beat a dealer holding Four of a Kind or better',r:2500,c:['#b0d0ff','#1a5ad8','#04184a'],cut:'square',ok:x=>x.win&&x.br>=6},
+ {id:'ruby',n:'Ruby',d:'Roll Five of a Kind',r:2000,c:['#ffb0b8','#d0182e','#4a0008'],cut:'oval',ok:x=>x.pr===7},
+ {id:'amethyst',n:'Amethyst',d:'Win 100 hands',r:2000,c:['#e8c8ff','#8a3ac8','#2a0a4a'],cut:'cab',ok:()=>S.wins>=100},
+ {id:'emerald',n:'Emerald',d:'Win ten hands in a row',r:3000,c:['#b8ffd8','#119a5a','#023a1e'],cut:'square',ok:x=>x.win&&S.streak>=10},
+ {id:'diamond',n:'Diamond',d:'Collect every other gem',r:10000,c:['#ffffff','#dff4ff','#8ab0c8'],cut:'round',ok:()=>GEMS.every(g=>g.id==='diamond'||S.gems.includes(g.id))}];
+function gemArt(g,lit){const[a,b,c]=g.c,rad=g.cut==='round'?'50%':g.cut==='square'?'18%':g.cut==='oval'?'50%/42%':'40%';
+  return `<span class="gem ${g.cut}${lit?' lit':''}" style="--g1:${a};--g2:${b};--g3:${c};--rad:${rad}"><i></i></span>`}
+function checkGems(x){if(!Array.isArray(S.gems))S.gems=[];const got=[];
+  for(let k=0;k<2;k++)for(const g of GEMS)if(!S.gems.includes(g.id)&&g.ok(x)){S.gems.push(g.id);S.chips+=g.r;got.push(g)}
+  got.forEach((g,i)=>setTimeout(()=>{toast('Gem unlocked: '+g.n+' · +'+fmt(g.r)+' chips');try{fanfare()}catch(e){}},1600+i*2200));return got}
 
 /* ================= TEXTURE DEI DADI ================= */
 function suitPath(g,type,cx,cy,s){
@@ -405,9 +530,38 @@ function drawCardFace(g,v,S,set){
     g.beginPath();g.moveTo(cx+hr*.9,hy-hr*.9);g.quadraticCurveTo(cx+hr*2.6,hy-hr*2.6,cx+hr*2.2,hy-hr*.4);g.stroke();
     g.beginPath();g.moveTo(u(.76),u(.84));g.lineTo(u(.76),u(.4));g.stroke();g.beginPath();g.moveTo(u(.72),u(.44));g.lineTo(u(.76),u(.36));g.lineTo(u(.8),u(.44));g.stroke()}
 }
+// dadi Zen: tutti in legno, ognuno con la sua essenza o finitura; lettere incise
+function drawWoodFace(g,v,S,set){
+  const u=x=>x*S;let sd=v*131+set.seed;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+  const ink=Array.isArray(set.ink)?set.ink[v]:set.ink;
+  if(set.flat){g.fillStyle='#fff';g.fillRect(0,0,S,S)}
+  else{
+    const gr=g.createLinearGradient(0,0,S,S);gr.addColorStop(0,set.bg[0]);gr.addColorStop(1,set.bg[1]);g.fillStyle=gr;g.fillRect(0,0,S,S);
+    const grain=(n,a0,a1,dark,light,wob)=>{for(let i=0;i<n;i++){const y=rnd()*S,a=wob*(.5+rnd()),f=.004+rnd()*.012,ph=rnd()*6;g.strokeStyle=rnd()<.65?`rgba(${dark},${(a0+rnd()*a1).toFixed(3)})`:`rgba(${light},${(a0*.6+rnd()*a1*.6).toFixed(3)})`;g.lineWidth=u(.002)+rnd()*u(.006);g.beginPath();for(let x=-4;x<=S+4;x+=S/48){const yy=y+Math.sin(x*f*512/S+ph)*a;x<0?g.moveTo(x,yy):g.lineTo(x,yy)}g.stroke()}};
+    const t=set.wood;
+    if(t==='bamboo'){for(let x=0;x<S;x+=u(.012)){g.strokeStyle=`rgba(${rnd()<.6?'120,90,30':'255,245,200'},${(.06+rnd()*.12).toFixed(3)})`;g.lineWidth=u(.004)+rnd()*u(.004);g.beginPath();g.moveTo(x,0);g.lineTo(x+rnd()*u(.01),S);g.stroke()}
+      const ny=u(.18+rnd()*.06);g.fillStyle='rgba(110,80,25,.35)';g.fillRect(0,ny,S,u(.025));g.fillStyle='rgba(255,240,190,.35)';g.fillRect(0,ny+u(.025),S,u(.01))}
+    else if(t==='charred'){grain(40,.08,.2,'0,0,0','120,90,60',S*.02);
+      g.strokeStyle='rgba(0,0,0,.75)';g.lineWidth=u(.008);for(let i=0;i<7;i++){let x=rnd()*S,y=rnd()*S;g.beginPath();g.moveTo(x,y);for(let k=0;k<5;k++){x+=(rnd()-.5)*u(.35);y+=(rnd()-.5)*u(.12);g.lineTo(x,y)}g.stroke()}
+      for(let i=0;i<300;i++){g.fillStyle=`rgba(${rnd()<.85?'0,0,0':'200,90,30'},${(.2+rnd()*.4).toFixed(2)})`;g.fillRect(rnd()*S,rnd()*S,u(.006),u(.006))}}
+    else if(t==='lacquer'){const lg=g.createLinearGradient(0,0,0,S);lg.addColorStop(0,'rgba(255,255,255,.08)');lg.addColorStop(1,'rgba(0,0,0,.18)');g.fillStyle=lg;g.fillRect(0,0,S,S);grain(10,.02,.04,'0,0,0','255,255,255',S*.01);
+      if(set.flecks)for(let i=0;i<set.flecks;i++){g.fillStyle=`rgba(232,195,100,${(.4+rnd()*.6).toFixed(2)})`;g.beginPath();g.arc(rnd()*S,rnd()*S,u(.003)+rnd()*u(.006),0,7);g.fill()}}
+    else{grain(t==='burl'?30:60,.05,.16,set.dark||'60,30,10','255,230,190',S*.012);
+      if(t==='rings'||t==='burl'){const cx=u(rnd()<.5?-.3:1.3),cy=u(.3+rnd()*.4);for(let r=u(.2);r<u(1.6);r+=u(.04)+rnd()*u(.03)){g.strokeStyle=`rgba(${set.dark||'60,30,10'},${(.06+rnd()*.12).toFixed(3)})`;g.lineWidth=u(.004)+rnd()*u(.006);g.beginPath();g.ellipse(cx,cy,r,r*.42,0,0,7);g.stroke()}}
+      if(t==='burl')for(let i=0;i<14;i++){const x=rnd()*S,y=rnd()*S;for(let r=u(.01);r<u(.05);r+=u(.012)){g.strokeStyle='rgba(50,20,5,.25)';g.lineWidth=u(.004);g.beginPath();g.arc(x,y,r,0,7);g.stroke()}}}
+    if(set.kintsugi){g.save();g.strokeStyle='#e8c05a';g.shadowColor='#ffd76a';g.shadowBlur=u(.02);g.lineWidth=u(.012);for(let i=0;i<2;i++){let x=rnd()<.5?0:S,y=rnd()*S;g.beginPath();g.moveTo(x,y);for(let k=0;k<6;k++){x+=(x<S/2?1:-1)*u(.12+rnd()*.1);y+=(rnd()-.5)*u(.22);g.lineTo(x,y)}g.stroke()}g.restore()}
+    const vg=g.createRadialGradient(S/2,S/2,S*.3,S/2,S/2,S*.74);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(30,15,5,.28)');g.fillStyle=vg;g.fillRect(0,0,S,S);
+  }
+  const L=F[v],ten=L==='10';g.textAlign='center';g.textBaseline='middle';g.font=`800 ${u(ten?.46:.6)}px ${FONT}`;
+  if(set.flat){g.fillStyle='#000';g.fillText(L,S/2,u(.53));return}
+  // incisione: bordo scuro in alto, luce in basso, poi l'inchiostro o la doratura dentro il solco
+  g.fillStyle='rgba(0,0,0,.45)';g.fillText(L,S/2,u(.53)-u(.008));g.fillStyle='rgba(255,255,255,.22)';g.fillText(L,S/2,u(.53)+u(.01));
+  g.fillStyle=ink;if(set.inkGlow){g.shadowColor=ink;g.shadowBlur=u(.02)}g.fillText(L,S/2,u(.53));g.shadowBlur=0;
+}
 function paintBump(set,v){return paintFace(Object.assign({},set,{bg:['#ffffff','#ffffff'],ink:'#000000',glow:false,engrave:false,veins:false,flat:true}),v,512)}
 function paintFace(set,v,size){
   const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d');
+  if(set.mode==='wood'){drawWoodFace(g,v,size,set);return c}
   const gr=g.createLinearGradient(0,0,size,size);gr.addColorStop(0,set.bg[0]);gr.addColorStop(1,set.bg[1]);g.fillStyle=gr;g.fillRect(0,0,size,size);
   if(size>=256&&!set.flat){const vg=g.createRadialGradient(size/2,size/2,size*.32,size/2,size/2,size*.74);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,set.metal?'rgba(0,0,0,.1)':'rgba(60,40,20,.2)');g.fillStyle=vg;g.fillRect(0,0,size,size);
     for(let i=0;i<size*14;i++){g.fillStyle=Math.random()<.5?'rgba(255,255,255,.05)':'rgba(0,0,0,.045)';g.fillRect(Math.random()*size,Math.random()*size,1.4,1.4)}}
@@ -420,6 +574,7 @@ function paintFace(set,v,size){
   if(set.glow){g.shadowColor=ink;g.shadowBlur=size*.09}
   if(set.mode==='pips'){const r=size*.088;PIPS[v].forEach(k=>{const x=size*(.25+.25*(k%3)),y=size*(.25+.25*Math.floor(k/3));
       g.fillStyle=ink;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='rgba(255,255,255,.25)';g.beginPath();g.arc(x+r*.25,y+r*.3,r*.45,0,7);g.fill()});return c}
+  if(set.mode==='wood'){drawWoodFace(g,v,size,set);return c}
   if(set.mode==='cards'){drawCardFace(g,v,size,set);return c}
   const L=F[v],ten=L==='10';
   const txt=(t,px,y)=>{g.font=`400 ${px}px ${FONT}`;if(set.engrave){g.fillStyle='rgba(255,255,255,.55)';g.fillText(t,m+size*.008,y+size*.01);g.fillStyle='rgba(0,0,0,.35)';g.fillText(t,m-size*.006,y-size*.008)}g.fillStyle=ink;g.fillText(t,m,y)};
@@ -459,63 +614,74 @@ const W=6.2,DS=.93,HALF=DS/2,LG=1.01,IW=.08,LGH=.5,HS=.431,SPH=DS*HS*1.06;// SPH
 const D=(()=>{const st=document.getElementById('stage'),w=st.clientWidth||393,h=st.clientHeight||540,outW=W+2*.2+.16;
   return Math.max(5.2,Math.min(9.4,outW*h/w-(2*IW+LG+LGH+2*.2)-.16))})();// LG: profondità della vaschetta, IW: spessore sponda interna
 function canvasTex(c,rep){const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MAXANI;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t}
+// piani di gioco Zen: tatami, sabbia rastrellata, lacca rossa, seta indaco (tutti disegnati qui, originali)
+// piani di gioco: sempre legno, ma un'essenza e un motivo diversi per ogni sala
 function feltCanvas(room,name,id){
   const Wc=768,Hc=Math.round(768*D/W),K=4/3,c=document.createElement('canvas');c.width=Math.round(Wc*K);c.height=Math.round(Hc*K);const g=c.getContext('2d');g.scale(K,K);
-  const gr=g.createRadialGradient(Wc/2,Hc/2,40,Wc/2,Hc/2,Math.max(Wc,Hc)*.75);gr.addColorStop(0,room.felt[0]);gr.addColorStop(1,room.felt[1]);g.fillStyle=gr;g.fillRect(0,0,Wc,Hc);
-  // trama del panno: due diagonali sottili incrociate
-  g.lineWidth=1;g.strokeStyle='rgba(0,0,0,.07)';for(let i=-Hc;i<Wc;i+=3){g.beginPath();g.moveTo(i,0);g.lineTo(i+Hc,Hc);g.stroke()}
-  g.strokeStyle='rgba(255,255,255,.03)';for(let i=0;i<Wc+Hc;i+=3){g.beginPath();g.moveTo(i,0);g.lineTo(i-Hc,Hc);g.stroke()}
-  for(let i=0;i<14000;i++){g.fillStyle=Math.random()<.5?'rgba(255,255,255,.04)':'rgba(0,0,0,.06)';g.fillRect(Math.random()*Wc,Math.random()*Hc,1.5,1.5)}
-  [[0,0,Wc,0,0,46],[0,Hc,Wc,Hc,0,-46],[0,0,0,Hc,46,0],[Wc,0,Wc,Hc,-46,0]].forEach(([x0,y0,x1,y1,dx,dy])=>{const gg=g.createLinearGradient(x0,y0,x0+dx,y0+dy);gg.addColorStop(0,'rgba(0,0,0,.45)');gg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gg;
+  let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+  // assi di legno verticali con venature, nodi e giunture
+  const boards=(n,c0,c1,dark,light,amp)=>{const bw=Wc/n;for(let b=0;b<n;b++){const x0=b*bw,sh=(rnd()-.5)*.14,gr=g.createLinearGradient(x0,0,x0+bw,0);gr.addColorStop(0,c1);gr.addColorStop(.5,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.fillRect(x0,0,bw,Hc);
+      g.fillStyle=sh>0?`rgba(255,255,255,${sh.toFixed(3)})`:`rgba(0,0,0,${(-sh).toFixed(3)})`;g.fillRect(x0,0,bw,Hc);
+      g.save();g.beginPath();g.rect(x0,0,bw,Hc);g.clip();
+      for(let i=0;i<bw/2.2;i++){const x=x0+rnd()*bw,a=amp*(.4+rnd()),f=.006+rnd()*.01,ph=rnd()*6;g.strokeStyle=rnd()<.7?`rgba(${dark},${(.05+rnd()*.14).toFixed(3)})`:`rgba(${light},${(.04+rnd()*.08).toFixed(3)})`;g.lineWidth=.6+rnd()*1.8;
+        g.beginPath();for(let y=-4;y<=Hc+4;y+=12){const xx=x+Math.sin(y*f+ph)*a;y<0?g.moveTo(xx,y):g.lineTo(xx,y)}g.stroke()}
+      if(rnd()<.7){const kx=x0+bw*(.3+rnd()*.4),ky=rnd()*Hc;for(let r=3;r<22;r+=3+rnd()*2){g.strokeStyle=`rgba(${dark},${(.18-r*.005).toFixed(3)})`;g.lineWidth=1.4;g.beginPath();g.ellipse(kx,ky,r*.7,r*1.6,0,0,7);g.stroke()}g.fillStyle=`rgba(${dark},.35)`;g.beginPath();g.ellipse(kx,ky,3,6,0,0,7);g.fill()}
+      g.restore();g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x0,0,1.6,Hc);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(x0+1.6,0,1,Hc)}};
+  if(id==='osteria'){
+    // stuoia di canne di bambù con i nodi sfalsati
+    const sw=24;for(let x=0,k=0;x<Wc;x+=sw,k++){const gr=g.createLinearGradient(x,0,x+sw,0);gr.addColorStop(0,'#9a7a3a');gr.addColorStop(.35,'#e2c47e');gr.addColorStop(.7,'#c9a860');gr.addColorStop(1,'#7a5c26');g.fillStyle=gr;g.fillRect(x,0,sw,Hc);
+      for(let i=0;i<5;i++){g.strokeStyle=`rgba(120,90,30,${(.08+rnd()*.12).toFixed(3)})`;g.lineWidth=.8;const xx=x+3+rnd()*(sw-6);g.beginPath();g.moveTo(xx,0);g.lineTo(xx,Hc);g.stroke()}
+      for(let y=(k%3)*60+20;y<Hc;y+=170+rnd()*30){g.fillStyle='rgba(90,60,20,.45)';g.fillRect(x,y,sw,4);g.fillStyle='rgba(255,240,190,.45)';g.fillRect(x,y+4,sw,2)}
+      g.fillStyle='rgba(40,25,5,.5)';g.fillRect(x,0,1.5,Hc)}
+  }else if(id==='riviera'){
+    // hinoki chiaro, con tre pietre di fiume incastonate
+    boards(5,'#e8d5ad','#cdb586','140,100,50','255,250,235',6);
+    [[Wc*.22,Hc*.24,40],[Wc*.78,Hc*.66,52],[Wc*.3,Hc*.8,30]].forEach(([sx,sy,r])=>{const sg=g.createRadialGradient(sx-r*.3,sy-r*.35,r*.1,sx,sy,r);sg.addColorStop(0,'#a8a49b');sg.addColorStop(.6,'#64615a');sg.addColorStop(1,'#33312d');
+      g.save();g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=6;g.shadowOffsetY=3;g.fillStyle='rgba(60,40,20,.35)';g.beginPath();g.ellipse(sx,sy,r+3,r/1.3+3,.2,0,7);g.fill();g.restore();
+      g.fillStyle=sg;g.beginPath();g.ellipse(sx,sy,r,r/1.3,.2,0,7);g.fill()});
+  }else if(id==='grancasino'){
+    // ciliegio laccato: legno rosso sotto una lacca trasparente, petali d'oro
+    boards(4,'#a4382a','#6e1e16','40,5,0','255,160,140',10);
+    const lg=g.createLinearGradient(0,0,0,Hc);lg.addColorStop(0,'rgba(255,200,180,.08)');lg.addColorStop(1,'rgba(60,0,0,.2)');g.fillStyle=lg;g.fillRect(0,0,Wc,Hc);
+    for(let i=0;i<30;i++){const x=rnd()*Wc,y=rnd()*Hc,r=6+rnd()*8;g.save();g.translate(x,y);g.rotate(rnd()*6.3);g.fillStyle=`rgba(232,190,90,${(.3+rnd()*.35).toFixed(2)})`;g.beginPath();g.moveTo(0,-r);g.quadraticCurveTo(r*.9,-r*.2,0,r);g.quadraticCurveTo(-r*.9,-r*.2,0,-r);g.fill();g.restore()}
+  }else{
+    // noce scuro tinto d'indaco, onde intarsiate in madreperla
+    boards(5,'#2e3346','#1a1d2a','0,0,10','170,180,230',8);
+    g.lineWidth=1.3;const R=26;
+    for(let row=0,y=Hc*.64;y<Hc+R;row++,y+=R*.5)for(let x=(row%2)*R;x<Wc+R;x+=R*2)for(let k=3;k>=1;k--){g.beginPath();g.arc(x,y,R*k/3,Math.PI,0);g.fillStyle=k%2?'#1d2030':'#262b3c';g.fill();g.strokeStyle='rgba(225,230,255,.28)';g.stroke()}
+  }
+  [[0,0,Wc,0,0,46],[0,Hc,Wc,Hc,0,-46],[0,0,0,Hc,46,0],[Wc,0,Wc,Hc,-46,0]].forEach(([x0,y0,x1,y1,dx,dy])=>{const gg=g.createLinearGradient(x0,y0,x0+dx,y0+dy);gg.addColorStop(0,'rgba(0,0,0,.4)');gg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gg;
     if(dy)g.fillRect(0,dy>0?0:Hc+dy,Wc,Math.abs(dy));else g.fillRect(dx>0?0:Wc+dx,0,Math.abs(dx),Hc)});
-  const lux=id==='grancasino'||id==='imperiale',tone='rgba(255,255,255,.11)',acc=lux?'rgba(242,193,78,.30)':'rgba(255,236,200,.16)';
-  // cornice doppia con angoli decorati
-  g.strokeStyle=acc;g.lineWidth=3;g.strokeRect(28,28,Wc-56,Hc-56);g.strokeStyle=tone;g.lineWidth=1.5;g.strokeRect(40,40,Wc-80,Hc-80);
-  [[40,40,1,1],[Wc-40,40,-1,1],[40,Hc-40,1,-1],[Wc-40,Hc-40,-1,-1]].forEach(([x,y,sx,sy])=>{g.strokeStyle=acc;g.lineWidth=2.5;g.beginPath();g.moveTo(x+sx*70,y+sy*14);g.lineTo(x+sx*14,y+sy*14);g.lineTo(x+sx*14,y+sy*70);g.stroke();
-    g.fillStyle=acc;g.beginPath();g.moveTo(x+sx*28,y+sy*20);g.lineTo(x+sx*36,y+sy*28);g.lineTo(x+sx*28,y+sy*36);g.lineTo(x+sx*20,y+sy*28);g.closePath();g.fill()});
-  const R=Math.min(Wc,Hc)*.27,cx=Wc/2,cy=Hc/2-R*.18;
-  drawEmblem(g,id,cx,cy,R,tone,acc);
-  g.fillStyle=acc;g.textAlign='center';g.textBaseline='middle';g.font=`400 ${Math.round(R*.34)}px ${FONT}`;g.fillText(name.toUpperCase(),cx,cy+R*1.28);
-  g.strokeStyle=acc;g.lineWidth=2;const tw=g.measureText(name.toUpperCase()).width/2+18;
-  [[-1],[1]].forEach(([d])=>{g.beginPath();g.moveTo(cx+d*tw,cy+R*1.28);g.lineTo(cx+d*(tw+R*.5),cy+R*1.28);g.stroke()});
+  const R=Math.min(Wc,Hc)*.27,cx=Wc/2,cy=Hc/2-R*.12;
+  drawEmblem(g,id,cx,cy,R,room.tone,room.acc);
+  g.fillStyle=room.acc;g.textAlign='center';g.textBaseline='middle';g.font=`800 ${Math.round(R*.3)}px ${FONT}`;g.fillText(name.toUpperCase(),cx,cy+R*1.3);
   return c;
 }
-// illustrazioni originali, tono su tono sul feltro
+// emblemi Zen originali, a tratto di pennello
 function drawEmblem(g,id,cx,cy,R,tone,acc){
   g.save();g.lineCap='round';g.lineJoin='round';
-  const leafBranch=(dir)=>{for(let k=0;k<7;k++){const a=Math.PI*(.62+k*.075)*1,x=cx+dir*Math.cos(a)*R*1.02,y=cy+Math.sin(a)*R*.95-R*.05;
-      g.save();g.translate(x,y);g.rotate(dir*(a+Math.PI/2)*-1+(dir<0?Math.PI:0));g.fillStyle=tone;g.beginPath();g.ellipse(0,0,R*.07,R*.16,dir*.6,0,7);g.fill();g.restore()}};
+  const brush=(pts,w,col)=>{g.strokeStyle=col;for(let i=1;i<pts.length;i++){g.lineWidth=w*(1-i/pts.length*.6);g.beginPath();g.moveTo(...pts[i-1]);g.lineTo(...pts[i]);g.stroke()}};
   if(id==='osteria'){
-    // lanterna appesa con raggi, tra due rami
-    g.strokeStyle=tone;g.lineWidth=R*.04;
-    for(let k=0;k<12;k++){const a=k*Math.PI/6;g.beginPath();g.moveTo(cx+Math.cos(a)*R*.62,cy+R*.1+Math.sin(a)*R*.62);g.lineTo(cx+Math.cos(a)*R*.82,cy+R*.1+Math.sin(a)*R*.82);g.stroke()}
-    g.fillStyle=acc;g.strokeStyle=acc;g.lineWidth=R*.035;
-    g.beginPath();g.arc(cx,cy-R*.62,R*.09,0,7);g.stroke();
-    g.beginPath();g.moveTo(cx-R*.26,cy-R*.32);g.lineTo(cx+R*.26,cy-R*.32);g.lineTo(cx+R*.14,cy-R*.52);g.lineTo(cx-R*.14,cy-R*.52);g.closePath();g.fill();
-    g.beginPath();g.roundRect(cx-R*.22,cy-R*.3,R*.44,R*.62,R*.06);g.stroke();
-    g.fillStyle=tone;g.beginPath();g.ellipse(cx,cy+R*.02,R*.08,R*.16,0,0,7);g.fill();
-    g.fillStyle=acc;g.beginPath();g.moveTo(cx-R*.3,cy+R*.34);g.lineTo(cx+R*.3,cy+R*.34);g.lineTo(cx+R*.2,cy+R*.46);g.lineTo(cx-R*.2,cy+R*.46);g.closePath();g.fill();
-    leafBranch(-1);leafBranch(1);
+    // tre canne di bambù con nodi e foglie
+    [[-.45,1.15],[0,1.35],[.45,1.0]].forEach(([dx,h],k)=>{const x=cx+dx*R,top=cy-R*h*.75,bot=cy+R*.95;g.strokeStyle=k===1?acc:tone;g.lineWidth=R*.13;g.beginPath();g.moveTo(x,bot);g.lineTo(x,top);g.stroke();
+      g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=R*.03;for(let y=bot-R*.35;y>top;y-=R*.38){g.beginPath();g.moveTo(x-R*.075,y);g.lineTo(x+R*.075,y);g.stroke()}
+      g.fillStyle=k===1?acc:tone;for(let j=0;j<3;j++){const ly=top+R*(.15+j*.22),dir=(j+k)%2?1:-1;g.beginPath();g.ellipse(x+dir*R*.24,ly,R*.24,R*.05,dir*.45,0,7);g.fill()}});
   }else if(id==='riviera'){
-    // sole che sorge, onde e conchiglia
-    g.fillStyle=tone;g.beginPath();g.arc(cx,cy-R*.05,R*.42,Math.PI,0);g.fill();
-    g.strokeStyle=tone;g.lineWidth=R*.035;for(let k=0;k<=8;k++){const a=Math.PI+k*Math.PI/8;g.beginPath();g.moveTo(cx+Math.cos(a)*R*.52,cy-R*.05+Math.sin(a)*R*.52);g.lineTo(cx+Math.cos(a)*R*.78,cy-R*.05+Math.sin(a)*R*.78);g.stroke()}
-    g.strokeStyle=acc;g.lineWidth=R*.04;for(let r=0;r<3;r++){g.beginPath();for(let x=-R;x<=R;x+=4){const y=cy+R*(.08+r*.16)+Math.sin(x/R*Math.PI*3+r)*R*.04;x===-R?g.moveTo(cx+x,y):g.lineTo(cx+x,y)}g.stroke()}
-    const sy=cy+R*.82;g.fillStyle=acc;g.beginPath();g.moveTo(cx,sy+R*.14);for(let k=0;k<=8;k++){const a=Math.PI+k*Math.PI/8;g.lineTo(cx+Math.cos(a)*R*.3,sy+Math.sin(a)*R*.3)}g.closePath();g.fill();
-    g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=R*.018;for(let k=1;k<8;k++){const a=Math.PI+k*Math.PI/8;g.beginPath();g.moveTo(cx,sy+R*.12);g.lineTo(cx+Math.cos(a)*R*.28,sy+Math.sin(a)*R*.28);g.stroke()}
+    // ensō: cerchio a pennello aperto
+    const pts=[];for(let a=-.3;a<Math.PI*1.82;a+=.06)pts.push([cx+Math.cos(a)*R*.8,cy+Math.sin(a)*R*.8+Math.sin(a*3)*R*.02]);
+    g.globalAlpha=.9;brush(pts,R*.16,acc);g.globalAlpha=1;
   }else if(id==='grancasino'){
-    // ventaglio art déco con diamante e semi
-    g.strokeStyle=acc;g.lineWidth=R*.03;for(let r=.5;r<=1.0;r+=.17){g.beginPath();g.arc(cx,cy+R*.3,R*r,Math.PI*1.08,Math.PI*1.92);g.stroke()}
-    g.strokeStyle=tone;g.lineWidth=R*.02;for(let k=0;k<=14;k++){const a=Math.PI*1.08+k*(Math.PI*.84/14);g.beginPath();g.moveTo(cx+Math.cos(a)*R*.3,cy+R*.3+Math.sin(a)*R*.3);g.lineTo(cx+Math.cos(a)*R*1.0,cy+R*.3+Math.sin(a)*R*1.0);g.stroke()}
-    g.fillStyle=acc;g.beginPath();g.moveTo(cx,cy-R*.05);g.lineTo(cx+R*.24,cy+R*.3);g.lineTo(cx,cy+R*.65);g.lineTo(cx-R*.24,cy+R*.3);g.closePath();g.fill();
-    g.strokeStyle=acc;g.lineWidth=R*.03;for(let k=1;k<=3;k++){g.beginPath();g.moveTo(cx-R*(.3+k*.16),cy+R*(.62+k*.06));g.lineTo(cx-R*.3,cy+R*.62);g.moveTo(cx+R*(.3+k*.16),cy+R*(.62+k*.06));g.lineTo(cx+R*.3,cy+R*.62);g.stroke()}
-    g.fillStyle=tone;[['spade',-1.05,.95],['heart',-.5,1.08],['diamond',.5,1.08],['club',1.05,.95]].forEach(([t,dx,dy])=>suitPath(g,t,cx+dx*R*.9,cy+dy*R*.62,R*.09));
+    // ramo di ciliegio in fiore
+    const br=[[cx-R*1.05,cy+R*.7],[cx-R*.4,cy+R*.25],[cx+R*.15,cy+R*.05],[cx+R*.85,cy-R*.55]];brush(br,R*.09,tone);
+    brush([[cx-R*.4,cy+R*.25],[cx-R*.25,cy-R*.35],[cx-R*.05,cy-R*.75]],R*.05,tone);
+    [[.15,.05],[.55,-.3],[.85,-.55],[-.25,-.35],[-.05,-.75],[-.6,.45],[.35,-.05]].forEach(([dx,dy],i)=>{const x=cx+dx*R,y=cy+dy*R,r=R*(i%2?.11:.15);
+      g.fillStyle=acc;for(let p=0;p<5;p++){const a=p*Math.PI*.4-Math.PI/2;g.beginPath();g.ellipse(x+Math.cos(a)*r*.6,y+Math.sin(a)*r*.6,r*.5,r*.34,a,0,7);g.fill()}
+      g.fillStyle='rgba(120,20,20,.7)';g.beginPath();g.arc(x,y,r*.18,0,7);g.fill()});
   }else{
-    // luna e costellazione
-    g.save();g.beginPath();g.arc(cx-R*.25,cy,R*.42,0,7);g.clip();g.fillStyle=acc;g.beginPath();g.rect(cx-R,cy-R,R*2,R*2);g.arc(cx-R*.06,cy-R*.12,R*.38,0,7,true);g.fill('evenodd');g.restore();
-    const st=[[.25,-.55],[.5,-.3],[.78,-.42],[.62,.05],[.9,.22],[.4,.32],[.15,.62],[-.6,.62],[-.85,.3]].map(([x,y])=>[cx+x*R,cy+y*R]);
-    g.strokeStyle=tone;g.lineWidth=R*.015;g.beginPath();[0,1,2,1,3,4,3,5,6].forEach((k,i)=>{const [x,y]=st[k];i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
-    st.forEach(([x,y],i)=>{const r=R*(i%3===0?.06:.04);g.fillStyle=i%3===0?acc:tone;g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,rr=k%2?r*.35:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()});
+    // luna piena con nuvola a nastro e pagoda stilizzata
+    g.fillStyle=acc;g.beginPath();g.arc(cx+R*.25,cy-R*.25,R*.55,0,7);g.fill();
+    g.fillStyle=tone;[[-.1,.05,.9],[.35,.18,.7]].forEach(([dx,dy,w])=>{g.beginPath();g.roundRect(cx+(dx-w/2)*R,cy+dy*R,w*R,R*.1,R*.05);g.fill()});
+    g.fillStyle=tone;for(let k=0;k<3;k++){const y=cy+R*(.35+k*.22),w=R*(.45+k*.15);g.beginPath();g.moveTo(cx-R*.6-w/2,y);g.quadraticCurveTo(cx-R*.6,y-R*.12,cx-R*.6+w/2,y);g.lineTo(cx-R*.6+w*.35,y+R*.05);g.lineTo(cx-R*.6-w*.35,y+R*.05);g.closePath();g.fill()}
   }
   g.restore();
 }
@@ -720,7 +886,8 @@ cv.addEventListener('pointerup',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e
 /* etichette delle mani agganciate ai bordi del feltro */
 const tagV=new THREE.Vector3();
 const rrA=new THREE.Vector3(),rrB=new THREE.Vector3();let rrKey='';
-function placeTags(){const b=$('reroll'),show=true;
+function updateHoldAll(){const h=$('holdall'),want=phase==='hold'&&!busy&&rollNo<3&&dice.p.every(d=>d.where==='tray'&&!d.anim);if(h.hidden===want)h.hidden=!want}
+function placeTags(){updateHoldAll();const b=$('reroll'),show=true;
   if(!show){if(b.style.display!=='none')b.style.display='none';rrKey='';return}
   b.disabled=busy||phase==='rolling'||phase==='house'||phase==='over'||(phase==='bet'&&(S.chips<tab().bets[0]||S.bet>S.chips));rrA.set((0-2.5)*W/6,HALF,ZTP).project(camera);rrB.set((0-2.5)*W/6+DS/2,HALF,ZTP).project(camera);
   const w=stage.clientWidth,h=stage.clientHeight,sz=Math.abs(rrB.x-rrA.x)*w,x=(rrA.x+1)/2*w-sz/2,y=(1-rrA.y)/2*h-sz/2,k=[x|0,y|0,sz|0].join();
@@ -773,14 +940,14 @@ function buildRoom(){
   const t=tab(),id=t.id;if(id===sceneNow)return;sceneNow=id;const r=ROOM[id];
   document.body.dataset.scene=id;
   let h='';
-  if(id==='osteria')h='<div class="wall"></div><div class="lampglow"></div><div class="lamp"></div>';
-  else if(id==='riviera')h='<div class="sky"></div><div class="sun"></div><div class="sea"></div>';
-  else if(id==='grancasino')h='<div class="chand"></div><div class="curt l"></div><div class="curt r"></div><div class="valance"></div>';
-  else h='<div class="aurora"></div><div class="moon"></div><div class="stars">'+Array.from({length:60},()=>{const s=(Math.random()*2.2+.8).toFixed(1);return `<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*90).toFixed(1)}%;width:${s}px;height:${s}px;animation-delay:${(Math.random()*3).toFixed(1)}s"></i>`}).join('')+'</div>';
+  if(id==='osteria')h='<div class="mist g"></div>'+Array.from({length:9},(_,i)=>`<i class="stalk" style="left:${(i<5?i*4.2:76+(i-5)*6).toFixed(1)}%;width:${(10+(i*7)%9)}px;opacity:${(.35+(i%3)*.18).toFixed(2)}"></i>`).join('');
+  else if(id==='riviera')h='<div class="mist s"></div><div class="hill h1"></div><div class="hill h2"></div>';
+  else if(id==='grancasino')h='<div class="mist r"></div><div class="sun2"></div>'+Array.from({length:22},()=>`<i class="petal" style="left:${(Math.random()*100).toFixed(1)}%;animation-duration:${(7+Math.random()*7).toFixed(1)}s;animation-delay:${(-Math.random()*12).toFixed(1)}s"></i>`).join('');
+  else h='<div class="mist n"></div><div class="bigmoon"></div><div class="lantern l1"></div><div class="lantern l2"></div><div class="stars">'+Array.from({length:50},()=>{const s=(Math.random()*2+.8).toFixed(1);return `<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*60).toFixed(1)}%;width:${s}px;height:${s}px;animation-delay:${(Math.random()*3).toFixed(1)}s"></i>`}).join('')+'</div>';
   const sc=$('scene');sc.innerHTML=h;sc.classList.remove('fade');void sc.offsetWidth;sc.classList.add('fade');
   if(feltMat.map)feltMat.map.dispose();feltMat.map=canvasTex(feltCanvas(r,t.n,id));feltMat.needsUpdate=true;
   if(woodMat.map)woodMat.map.dispose();woodMat.map=canvasTex(woodCanvas(r.wood),[.25,1]);woodMat.bumpMap=woodMat.map;woodMat.needsUpdate=true;
-  feltMat.sheenColor.set(r.felt[0]).lerp(new THREE.Color(1,1,1),.35);
+  feltMat.sheenColor.set(r.felt[0]).lerp(new THREE.Color(1,1,1),.35);feltMat.sheen=0;feltMat.roughness=r.rough;feltMat.clearcoat=r.coat||0;feltMat.clearcoatRoughness=.18;feltMat.bumpScale=.25;
   trimMat.color.set(r.trim);trimMat.metalness=r.trimMetal;baseMat.color.set(r.wood).multiplyScalar(.35);
   document.body.style.setProperty('--woodc',r.wood);shadowFrames=10;key.color.setHex(r.key);tilt.color.setHex(r.key);hemi.color.setHex(r.hemi[0]);hemi.groundColor.setHex(r.hemi[1]);lamp.color.setHex(r.lamp);lamp.intensity=r.lampI;
   const lux=id==='grancasino'||id==='imperiale';document.querySelectorAll('.tex').forEach(e=>e.classList.toggle('stitched',lux));
@@ -807,19 +974,23 @@ const SHEETS={
   shop:{t:'Dice shop',html(){const lock=phase!=='bet';
     return `<p class="note">${lock?'Finish the hand to buy or switch dice.':'Pay with chips. Dice you own can be switched any time between hands.'}</p><div class="grid">`+SETS.map(x=>{const own=owns(x.id),on=x.id===S.set,can=S.chips>=x.price;
       const st=on?'In use':own?'Tap to use':armed===x.id?'Tap again to buy':can?fmt(x.price)+' chips':'Costs '+fmt(x.price)+' chips';
-      return `<button class="card${armed===x.id?' armed':''}" data-s="${x.id}" aria-pressed="${on}" ${(lock&&!on)||(!own&&!can)?'disabled':''}><img alt="" src="${thumb(x)}"><span><b>${x.n}</b><small class="${own?'':'price'}">${st}</small></span></button>`}).join('')+'</div>'}},
-  menu:{t:'Menu',html(){const m=[['play','Back to the table','Continue your game','▶'],['rooms','Rooms','Change room, unlock new ones','♜'],['shop','Dice shop','Buy and switch dice','⚄'],['stats','Stats','Hands, wins, best streak','★'],['settings','Settings','Sound, shake to roll, start over','⚙'],['help','Help','Rules and payouts','?']];
+      return `<button class="card${armed===x.id?' armed':''}" data-s="${x.id}" aria-pressed="${on}" ${(lock&&!on)||(!own&&!can)?'disabled':''}>${own?`<img alt="" src="${thumb(x)}">`:'<span class="lk">Locked</span>'}<span><b>${x.n}</b><small class="${own?'':'price'}">${st}</small></span></button>`}).join('')+'</div>'}},
+  menu:{t:'Menu',html(){const m=[['play','Back to the table','Continue your game','▶'],['rooms','Rooms','Change room, unlock new ones','♜'],['shop','Dice shop','Buy and switch dice','⚄'],['gems','Gems','Unlocked by special results','◆'],['stats','Stats','Hands, wins, best streak','★'],['settings','Settings','Sound, shake to roll, start over','⚙'],['help','Help','Rules and payouts','?']];
     return '<div class="set">'+m.map(([k,t,d,ic])=>`<button class="card" ${k==='play'?'data-back':'data-go="'+k+'"'}><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800;font-size:20px">${ic}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')+'</div>'}},
+  gems:{t:'Gems',html(){const n=GEMS.filter(g=>S.gems.includes(g.id)).length;
+    return `<p class="note">${n} of ${GEMS.length} gems. Each one is earned with a special result and pays a chip reward.</p><div class="set">`+GEMS.map(g=>{const has=S.gems.includes(g.id);
+      return `<div class="card gemc${has?' has':''}">${gemArt(g,has)}<span><b>${g.n}</b><small>${g.d}</small><small class="${has?'':'price'}">${has?'Unlocked':'Reward '+fmt(g.r)+' chips'}</small></span></div>`}).join('')+'</div>'}},
   stats:{t:'Stats',html(){return `<div class="stats"><div><b>${S.hands}</b><span>hands</span></div><div><b>${S.wins}</b><span>won</span></div><div><b>${S.maxStreak}</b><span>best streak</span></div></div><p class="note" style="text-align:center">Chips ${fmt(S.chips)} · best ${fmt(S.best)}</p>`}},
   help:{t:'Help',html(){
     return `<p class="rules">Faces: 9, 10, J, Q, K, A (pips 1 to 6 on the pip dice). Each hand has three rounds: you roll, then the dealer rolls, three times. roll all five dice, tap the ones to keep (they go to the tray in front of you; tap again to put them back), then tap the red Roll button at the left of your tray (or shake the phone) to reroll the rest. The same button makes the first roll. The three lights at the bottom show which roll you are on. Then the dealer rolls straight into its own strip at the top. Use Back to reach the menu (rooms, dice shop, stats, settings). Higher hand wins; on equal hands the higher dice win. A tie returns your bet. A straight is five in a row: 9‑10‑J‑Q‑K or 10‑J‑Q‑K‑A; five different dice with a gap (for example A‑K‑Q‑10‑9) are Nothing, the lowest hand. A straight beats a full house, because with dice it is rarer.</p>
     <table>`+H.slice().reverse().map(([n,m])=>`<tr><td>${n}</td><td>pays ${m}× your bet</td></tr>`).join('')+'</table>'}},
   settings:{t:'Settings',html(){
     return `<div class="set">
+      <button class="card" id="mus" aria-pressed="${S.music!==false}"><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800">${S.music===false?'×':'♫'}</span><span><b>Music</b><small>${S.music===false?'Off — tap to turn on':'On — a different melody for each room'}</small></span></button>
       <button class="card" id="snd" aria-pressed="${!S.mute}"><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800">${S.mute?'×':'♪'}</span><span><b>Sound</b><small>${S.mute?'Off — tap to turn on':'On — tap to turn off'}</small></span></button>
       <button class="card" id="shake" aria-pressed="${shakeOn}"><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800;font-size:20px">≋</span><span><b>Shake to roll</b><small>${shakeMsg||(shakeOn?'On: the harder you shake, the harder you throw':'Tap to turn on the motion sensor')}</small></span></button>
       <button class="card" id="tilt" aria-pressed="${S.tilt&&motionOn}"><span class="sw" style="background:var(--gold);color:#2b170b;font-weight:800;font-size:18px">◐</span><span><b>Shadows follow the phone</b><small>${S.tilt&&motionOn?'On: tilt the phone and the light moves as if it were the table':'Tap to turn on (uses the motion sensor)'}</small></span></button>
-      <p class="note" style="text-align:center;margin-top:6px">Version 39</p>
+      <p class="note" style="text-align:center;margin-top:6px">Version 42</p>
       <button class="danger" id="reset">${resetArmed?'Tap again to confirm':'Start over (you also lose rooms and dice)'}</button></div>`}}
 };
 let sheetParent=null;
@@ -904,7 +1075,7 @@ async function finish(){
   await allToTray('p');await animsDone();
   P=valsOf('p');B=valsOf('h');const pe=evalHand(P),be=evalHand(B);
   await wait(250);
-  const res=cmp(pe,be);S.hands++;
+  const res=cmp(pe,be);S.hands++;const lossesBefore=S.losing||0;
   if(res>0){const m=H[pe.rank][1],win=S.bet*m;S.chips+=S.bet+win;S.wins++;S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);
     dice.p.forEach(d=>ringShow(d,0x7cffb2));
     showResult('win','You win '+fmt(win)+' chips!',(pe.rank===be.rank?pe.name+' vs '+lower(be.name)+', but your dice are higher':pe.name+' beats '+lower(be.name))+(m>1?' · pays '+m+'×':'')+(S.streak>1?' · streak of '+S.streak:'')+'.');
@@ -914,6 +1085,8 @@ async function finish(){
   else if(res<0){S.streak=0;dice.h.forEach(d=>ringShow(d,0xff6b6b));loseSnd();showResult('lose','Dealer wins',(pe.rank===be.rank?be.name+' vs '+lower(pe.name)+', but the dealer’s dice are higher':be.name+' beats '+lower(pe.name))+'.');
     if(be.rank>=6)bannerShow('Dealer: '+(be.rank===7?'FIVE OF A KIND':'FOUR OF A KIND'))}
   else{S.chips+=S.bet;showResult('push','Push','Same hand: your bet is returned.')}
+  if(res>0){S.losing=0;S.roomWins=S.roomWins||{};S.roomWins[S.table]=(S.roomWins[S.table]||0)+1}else if(res<0)S.losing=(S.losing||0)+1;
+  checkGems({win:res>0,pr:pe.rank,br:be.rank,room:S.table,lossesBefore});
   setMsg('Place your bet and roll again','');
   const bs=tab().bets;if(S.bet>S.chips)S.bet=[...bs].reverse().find(v=>v<=S.chips)||bs[0];
   save();phase='over';busy=false;setDots(0);render();
@@ -927,6 +1100,7 @@ document.addEventListener('click',ev=>{
   if(t.dataset.open){openSheet(t.dataset.open);return}
   if(t.id!=='reset'&&resetArmed){resetArmed=false;renderSheet()}
   if(!t.dataset.s&&armed){armed=null;renderSheet()}
+  if(t.id==='mus'){S.music=S.music===false;store.set('state',S);if(S.music)startMusic();else stopMusic();renderSheet();return}
   if(t.id==='snd'){S.mute=!S.mute;store.set('state',S);renderSheet();if(!S.mute)clack(.5,true);return}
   if(t.id==='tilt'){if(S.tilt&&motionOn){S.tilt=false;store.set('state',S);renderSheet()}else enableTilt();return}
   if(t.id==='shake'){if(shakeOn){shakeOn=false;S.shake=false;shakeMsg='';store.set('state',S);renderSheet();updateShakeHint()}else enableShake();return}
@@ -939,6 +1113,7 @@ document.addEventListener('click',ev=>{
     S.chips-=x.price;S.owned.push(x.id);S.set=x.id;armed=null;save();setDiceMats();render();chipSnd();toast(x.n+' dice are yours!');setMsg('New dice: '+x.n,'Spent '+fmt(x.price)+' chips.');return}
   if(t.id==='roll')start();
   else if(t.id==='reroll')playRound();
+  else if(t.id==='holdall'){$('holdall').hidden=true;playRound()}
   else if(t.id==='again'){phase='bet';clearTable();render()}
   else if(t.id==='tomenu'){phase='bet';clearTable();render();openSheet('menu')}
   else if(t.id==='refill'){S.chips=500;S.table='osteria';S.bet=25;save();clearTable();render();setMsg('Chips refilled','Good luck!')}
@@ -998,7 +1173,7 @@ document.addEventListener('click',ev=>{
 
 /* start: wait for the face font, then go */
 (async()=>{
-  try{await Promise.race([document.fonts.load(`400 100px ${FONT}`),wait(2500)])}catch(e){}
+  try{await Promise.race([document.fonts.load(`800 100px ${FONT}`),wait(2500)])}catch(e){}
   Object.keys(matCache).forEach(k=>{matCache[k].forEach(m=>{m.map.dispose();m.dispose()});delete matCache[k]});Object.keys(thumbs).forEach(k=>delete thumbs[k]);
   fitCamera();sceneNow='';setDiceMats();checkUnlocks();store.set('state',S);render();
   $('loading').remove();window.__ok=true;askMotion();requestAnimationFrame(t=>{last=t;loop(t)});
